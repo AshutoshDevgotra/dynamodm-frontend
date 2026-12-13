@@ -4,11 +4,12 @@ import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Bot, ChevronLeft, ChevronRight, Inbox, LayoutDashboard, LogOut, Megaphone, Menu, Settings, X } from 'lucide-react';
+import { Bot, ChevronLeft, ChevronRight, Compass, Inbox, LayoutDashboard, LogOut, Megaphone, Menu, Settings, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
   { href: '/brand/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { href: '/brand/discovery', label: 'Discovery & Orange List', icon: Compass },
   { href: '/brand/conversations', label: 'Conversations', icon: Inbox },
   { href: '/brand/context', label: 'AI context', icon: Bot },
   { href: '/brand/campaigns', label: 'Campaigns', icon: Megaphone },
