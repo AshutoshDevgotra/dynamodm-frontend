@@ -11,8 +11,8 @@ import { HouseOfOrangeBadge } from '../../../components/ui/HouseOfOrangeBadge';
 declare global { interface Window { Razorpay: any; } }
 
 const PLANS = [
-  { id: 'free', name: 'Starter', price: 'Free', period: 'Forever', description: 'For those wanting to grow', icon: Zap, color: '#F36F4C', features: ['Link-in-bio Store', 'Unlimited AutoDMs on Reels & Posts', 'Collect up to 10 leads with Lead Magnets', 'Advanced AutoDM flows with email collection', 'Monetization apps'] },
-  { id: 'starter', name: 'Creator', price: '₹0', period: 'first month, then ₹99 per month', mandateNote: '₹1 UPI Autopay authorization starts your free month.', description: 'Everything in Starter, plus', icon: Zap, color: '#F36F4C', badge: 'Popular', features: ['Unlimited AutoDM across posts, stories, and lives', 'Advanced AutoDM flows with follow-ups', 'Connect up to 5 Instagram accounts', 'Unlimited Leads via Lead Magnets', 'Digital products, courses, bookings, and events', 'Scheduler, AI replies, comment moderation, and Brand Collab'] },
+  { id: 'free', name: 'Starter', price: 'Free', period: 'Forever', description: 'For those wanting to grow', icon: Zap, color: '#FF5A1F', features: ['Link-in-bio Store', 'Unlimited AutoDMs on Reels & Posts', 'Collect up to 10 leads with Lead Magnets', 'Advanced AutoDM flows with email collection', 'Monetization apps'] },
+  { id: 'starter', name: 'Creator', price: '₹0', period: 'first month, then ₹99 per month', mandateNote: '₹1 UPI Autopay authorization starts your free month.', description: 'Everything in Starter, plus', icon: Zap, color: '#FF5A1F', badge: 'Popular', features: ['Unlimited AutoDM across posts, stories, and lives', 'Advanced AutoDM flows with follow-ups', 'Connect up to 5 Instagram accounts', 'Unlimited Leads via Lead Magnets', 'Digital products, courses, bookings, and events', 'Scheduler, AI replies, comment moderation, and Brand Collab'] },
   { id: 'pro', name: 'Pro', price: "Let's talk", period: '', description: 'Tailored solutions to fit your needs', icon: Crown, color: '#E58B6F', features: ['Everything in Creator', 'Custom Landing Pages', 'Dedicated Growth Manager', 'Dedicated Ads Manager', 'Dedicated WhatsApp Group for Support'] },
 ];
 
@@ -64,7 +64,7 @@ export default function SubscriptionPage() {
       const razorpay = new window.Razorpay({
         key: keyId, subscription_id: subscriptionId, name: 'OrangeFlow.in',
         description: 'Creator plan — ₹0 first month, then ₹99/month',
-        prefill: { name: user.name || '', email: user.email || '' }, theme: { color: '#F36F4C' },
+        prefill: { name: user.name || '', email: user.email || '' }, theme: { color: '#FF5A1F' },
         handler: async (payment: any) => {
           const verify = await fetch('/api/payments/verify-subscription', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(payment) });
           const result = await verify.json();

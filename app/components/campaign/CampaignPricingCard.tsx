@@ -61,12 +61,12 @@ export default function CampaignPricingCard({
           style={
             isFeatured
               ? {
-                  background: 'linear-gradient(90deg, #FFAD91, #F36F4C)',
+                  background: 'linear-gradient(90deg, #FFAD91, #FF5A1F)',
                   color: '#FFFFFF',
                   animation: 'diwali-badge-pulse 2s ease-in-out infinite',
                 }
               : {
-                  background: 'linear-gradient(135deg, #FFAD91, #F36F4C)',
+                  background: 'linear-gradient(135deg, #FFAD91, #FF5A1F)',
                   color: '#FFFFFF',
                 }
           }
@@ -107,7 +107,7 @@ export default function CampaignPricingCard({
                 className="mb-1 rounded-full px-2.5 py-1 text-[11px] font-black"
                 style={
                   isFeatured
-                    ? { background: '#F36F4C', color: '#FFFFFF' }
+                    ? { background: '#FF5A1F', color: '#FFFFFF' }
                     : { background: '#FFE2D8', color: '#A94D36' }
                 }
               >
@@ -123,7 +123,7 @@ export default function CampaignPricingCard({
               </span>
               <span
                 className="text-[12px] font-semibold"
-                    style={{ color: isFeatured ? '#FFAD91' : '#D9573A' }}
+                    style={{ color: isFeatured ? '#FFAD91' : '#E54911' }}
               >
                 Save ₹{campaign.savingsPerMonthInr}/month
               </span>
@@ -160,7 +160,7 @@ export default function CampaignPricingCard({
             <Check
               size={15}
               className="mt-0.5 shrink-0"
-              style={{ color: isFeatured ? '#FFAD91' : '#F36F4C' }}
+              style={{ color: isFeatured ? '#FFAD91' : '#FF5A1F' }}
             />
             {f}
           </li>

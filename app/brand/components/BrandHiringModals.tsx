@@ -299,7 +299,7 @@ export function RealTimeChatDrawer({
           </button>
         </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto bg-[#FBF8F4] p-4">
+        <div className="flex-1 space-y-3 overflow-y-auto bg-[#FAF8F5] p-4">
           {loading ? (
             <div className="py-12 text-center text-xs text-neutral-500">Connecting to Ora chat room...</div>
           ) : messages.length === 0 ? (

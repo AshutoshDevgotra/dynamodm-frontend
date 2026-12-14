@@ -143,7 +143,7 @@ export default function CreatorLayout({ children }: { children: React.ReactNode 
   if (!user) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#F4C7B8] border-t-[#F36F4C]" />
+        <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#F4C7B8] border-t-[#FF5A1F]" />
       </div>
     );
   }
@@ -165,8 +165,8 @@ export default function CreatorLayout({ children }: { children: React.ReactNode 
           <div className="creator-brand-mark">
             <Image src="/favicon.ico" alt="OrangeFlow" width={26} height={26} className="h-6 w-6 object-contain" />
           </div>
-          <span className="font-logo text-[16px] font-bold tracking-[-0.03em] text-[#211b18]">
-            OrangeFlow<span className="text-[#F36F4C]">.</span>
+          <span className="font-logo text-[16px] font-bold tracking-[-0.03em] text-[#141210]">
+            OrangeFlow<span className="text-[#FF5A1F]">.</span>
           </span>
           <button
             type="button"

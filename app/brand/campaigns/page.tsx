@@ -737,7 +737,7 @@ export default function BrandCampaignsPage() {
               ))}
             </div>
 
-            <div className="flex-1 overflow-y-auto bg-[#FBF8F4] p-6 space-y-4">
+            <div className="flex-1 overflow-y-auto bg-[#FAF8F5] p-6 space-y-4">
               {/* Tab 1: Applications */}
               {manageTab === 'applications' && (
                 <>

@@ -511,7 +511,7 @@ export default function DiscoveryPage() {
               <button onClick={() => setShowOrangeList(false)} className="rounded-full p-2 text-neutral-400 hover:bg-neutral-100"><X size={18} /></button>
             </div>
 
-            <div className="flex-1 space-y-4 overflow-y-auto bg-[#FBF8F4] p-6">
+            <div className="flex-1 space-y-4 overflow-y-auto bg-[#FAF8F5] p-6">
               {orangeList.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-neutral-300 bg-white p-10 text-center text-sm text-neutral-500">
                   No creators in your Orange List yet. Tap <strong>Add to Orange List</strong> on any creator card to shortlist them and view live commercial rates.

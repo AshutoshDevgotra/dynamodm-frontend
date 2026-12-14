@@ -17,7 +17,7 @@ export default function Logo({ light = false, className = '' }: LogoProps) {
           light ? 'text-white' : 'text-[#111111]'
         }`}
       >
-        OrangeFlow<span className="text-[#F36F4C]">.</span>
+        OrangeFlow<span className="text-[#FF5A1F]">.</span>
       </span>
     </Link>
   );

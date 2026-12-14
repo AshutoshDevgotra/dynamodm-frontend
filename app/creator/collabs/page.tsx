@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2, Heart, MapPin, Users } from 'lucide-react';
 import FeatureBanner from '../../components/creator/FeatureBanner';
 
 const opportunities = [
-  { brand: 'Glow Theory', category: 'Beauty & wellness', budget: '₹25,000 – ₹45,000', fit: '98% fit', color: 'from-[#FFAD91] via-[#F36F4C] to-[#D9573A]' },
+  { brand: 'Glow Theory', category: 'Beauty & wellness', budget: '₹25,000 – ₹45,000', fit: '98% fit', color: 'from-[#FFAD91] via-[#FF5A1F] to-[#E54911]' },
   { brand: 'Roamly', category: 'Travel & lifestyle', budget: '₹15,000 – ₹30,000', fit: '94% fit', color: 'from-[#18110D] via-[#2A140B] to-[#4A2416]' },
   { brand: 'Nourish Co.', category: 'Food & nutrition', budget: '₹20,000 – ₹35,000', fit: '91% fit', color: 'from-[#EA580C] via-[#C2410C] to-[#9A3412]' },
 ];

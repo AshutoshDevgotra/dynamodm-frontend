@@ -66,7 +66,7 @@ const workflows = [
     body: 'Add your product details, FAQs, and brand voice so the assistant can respond to common questions with useful context.',
     steps: ['Add your brand info', 'Understand the question', 'Reply with context'],
     surface: 'bg-gradient-to-br from-sky-50/90 via-white to-orange-50/30 border border-sky-500/15',
-    accent: 'bg-gradient-to-br from-[#F36F4C] to-[#D9573A]',
+    accent: 'bg-gradient-to-br from-[#FF5A1F] to-[#E54911]',
     previewTitle: 'Brand assistant',
     previewLabel: 'Customer asks',
     previewMessage: 'Is this available in another size?',

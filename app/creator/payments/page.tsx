@@ -51,7 +51,7 @@ export default function CreatorPaymentsPage() {
         {/* Info Column */}
         <div className="space-y-6">
           <div className="rounded-[var(--radius-xl)] border border-[var(--brand-border)] bg-[var(--brand-subtle)] p-6">
-            <h3 className="text-[#F36F4C] font-semibold mb-2">Platform Fee Notice</h3>
+            <h3 className="text-[#FF5A1F] font-semibold mb-2">Platform Fee Notice</h3>
             <p className="text-zinc-600 text-sm leading-relaxed">
               OrangeFlow.in charges a flat <strong>5% platform fee</strong> on all incoming brand sponsorships and affiliate commission payouts. This covers our AI operational costs and Razorpay processing fees. The fee is automatically deducted before transfer.
             </p>
@@ -61,7 +61,7 @@ export default function CreatorPaymentsPage() {
       </div>
 
       <div className="creator-card creator-card--padded mt-8">
-        <div className="mb-5 flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFF1EC] text-[#F36F4C]"><Landmark size={20} /></div><div><h2 className="text-xl font-semibold">Bank details for payouts</h2><p className="mt-1 text-sm text-zinc-500">Add the account where you want OrangeFlow to process your creator payouts.</p></div></div>
+        <div className="mb-5 flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#FFF0EA] text-[#FF5A1F]"><Landmark size={20} /></div><div><h2 className="text-xl font-semibold">Bank details for payouts</h2><p className="mt-1 text-sm text-zinc-500">Add the account where you want OrangeFlow to process your creator payouts.</p></div></div>
         <div className="grid gap-4 md:grid-cols-2"><input className="input-field" placeholder="Bank name" value={bankForm.bankName} onChange={(event) => setBankForm({ ...bankForm, bankName: event.target.value })} /><input className="input-field" placeholder="Account holder name" value={bankForm.accountHolderName} onChange={(event) => setBankForm({ ...bankForm, accountHolderName: event.target.value })} /><input className="input-field" placeholder="Bank account number" inputMode="numeric" value={bankForm.accountNumber} onChange={(event) => setBankForm({ ...bankForm, accountNumber: event.target.value })} /><input className="input-field uppercase" placeholder="IFSC code" maxLength={11} value={bankForm.ifscCode} onChange={(event) => setBankForm({ ...bankForm, ifscCode: event.target.value.toUpperCase() })} /></div>
         <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" className="btn-primary" disabled={bankSaving} onClick={saveBankDetails}>{bankSaving ? 'Saving…' : 'Save bank details'}</button>{bankSaved && <span className={`text-sm ${bankSaved.startsWith('Bank details saved') ? 'text-emerald-600' : 'text-rose-600'}`}>{bankSaved}</span>}</div>
         <p className="mt-3 text-xs text-zinc-500">Your full account number is encrypted and will not be shown again. Only the last four digits are displayed after saving.</p>

@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#A94D2D]">
               <span>{post.category}</span><span className="text-[#D8C8BC]">•</span><time dateTime={post.date}>{formatDate(post.date)}</time><span className="text-[#D8C8BC]">•</span><span className="inline-flex items-center gap-1.5 text-[#8D7C70]"><Clock size={13} /> {getReadingTime(post.content)} min read</span>
             </div>
-            <h1 className="blog-post-title mt-5 max-w-4xl text-[#211B18]">{post.title}</h1>
+            <h1 className="blog-post-title mt-5 max-w-4xl text-[#141210]">{post.title}</h1>
             <p className="mt-6 max-w-3xl text-xl leading-9 text-[#6B7280]">{post.description}</p>
             <p className="mt-5 text-sm font-medium text-[#8D7C70]">By {post.author}</p>
           </div>
@@ -136,7 +136,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
 
         {relatedPosts.length > 0 && (
-          <section className="border-t border-[#E9E1D7] bg-[#FBF8F4] px-4 py-14 sm:py-16">
+          <section className="border-t border-[#E9E1D7] bg-[#FAF8F5] px-4 py-14 sm:py-16">
             <div className="mx-auto max-w-6xl">
               <div className="mb-7 flex items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A94D2D]">Keep reading</p><h2 className="mt-2 text-3xl font-semibold text-[#111111]">More from Orange Flow</h2></div><Link href="/blog" className="hidden items-center gap-2 text-sm font-semibold text-[#A94D2D] sm:inline-flex">All posts <ArrowRight size={15} /></Link></div>
               <div className="grid gap-5 md:grid-cols-3">{relatedPosts.map((related) => <article key={related.slug} className="rounded-[22px] border border-[#E9E1D7] bg-white p-5"><p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#A94D2D]">{related.category}</p><h3 className="mt-3 text-xl font-semibold leading-tight text-[#111111]"><Link href={`/blog/${related.slug}`} className="hover:text-[#A94D2D]">{related.title}</Link></h3><p className="mt-2 text-sm leading-6 text-[#6F6258]">{related.description}</p></article>)}</div>

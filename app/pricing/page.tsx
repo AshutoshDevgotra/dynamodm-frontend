@@ -2,18 +2,74 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Check, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Check, ShieldCheck, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { PricingViewContent } from '../components/MetaPixelEvents';
 import { HouseOfOrangeBadge } from '../../components/ui/HouseOfOrangeBadge';
 
 const plans = [
-  { id: 'free', name: 'Starter', price: 'Free', period: 'Forever', eyebrow: 'For those wanting to grow', features: ['Link-in-bio Store', 'Unlimited AutoDMs on Reels & Posts', 'Collect up to 10 leads with Lead Magnets', 'Advanced AutoDM flows (ask to follow, email collection, and more)', 'Monetization apps'], href: '/signup', tone: 'light' },
-  { id: 'starter', name: 'Creator', price: '₹0', period: 'first month, then ₹99 per month', eyebrow: 'Everything in Starter, plus', badge: 'Popular', features: ['Unlimited AutoDM across posts, stories, and lives', 'Advanced AutoDM flows with follow-ups', 'Connect up to 5 Instagram accounts', 'Unlimited Leads via Lead Magnets', 'Digital products, courses, bookings, and events', 'Instagram and Facebook scheduler, AI replies, comment moderation, and Brand Collab'], href: '/creator/subscription?plan=starter', tone: 'brand' },
-  { id: 'pro', name: 'Pro', price: "Let's talk", period: '', eyebrow: 'Tailored solutions to fit your needs', features: ['Everything in Creator', 'Custom Landing Pages', 'Dedicated Growth Manager', 'Dedicated Ads Manager', 'Dedicated WhatsApp Group for Support'], href: '/contact', tone: 'dark' },
+  {
+    id: 'free',
+    name: 'Starter',
+    price: 'Free',
+    period: 'Forever',
+    eyebrow: 'For creators getting started',
+    features: [
+      'Link-in-bio Store',
+      'Unlimited AutoDMs on Reels & Posts',
+      'Collect up to 10 leads with Lead Magnets',
+      'Advanced AutoDM flows (ask to follow, email collection, and more)',
+      'Monetization apps',
+    ],
+    href: '/signup',
+    tone: 'light',
+  },
+  {
+    id: 'starter',
+    name: 'Creator',
+    price: '₹0',
+    period: 'first month, then ₹99/mo',
+    eyebrow: 'Everything in Starter, plus',
+    badge: 'Most Popular',
+    features: [
+      'Unlimited AutoDM across posts, stories, and lives',
+      'Advanced AutoDM flows with follow-ups',
+      'Connect up to 5 Instagram accounts',
+      'Unlimited Leads via Lead Magnets',
+      'Digital products, courses, bookings, and events',
+      'Instagram & Facebook scheduler, AI replies, comment moderation, and Brand Collab',
+    ],
+    href: '/creator/subscription?plan=starter',
+    tone: 'spotlight',
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    price: "Let's talk",
+    period: 'Custom',
+    eyebrow: 'Tailored solutions for teams & brands',
+    features: [
+      'Everything in Creator',
+      'Custom Landing Pages',
+      'Dedicated Growth Manager',
+      'Dedicated Ads Manager',
+      'Dedicated WhatsApp Group for Support',
+    ],
+    href: '/contact',
+    tone: 'light',
+  },
 ];
-const comparison = [['Link-in-bio store', 'Yes', 'Yes', 'Yes'], ['AutoDMs', 'Reels & posts', 'Posts, stories & lives', 'Everything in Creator'], ['Lead magnets', '10 leads', 'Unlimited', 'Unlimited'], ['Instagram accounts', '1', 'Up to 5', 'Up to 5'], ['Email collection', 'Yes', 'Yes', 'Yes'], ['Scheduler / AI replies', '—', 'Yes', 'Yes'], ['Dedicated support', '—', '—', 'Yes']];
+
+const comparison = [
+  ['Link-in-bio store', 'Yes', 'Yes', 'Yes'],
+  ['AutoDMs', 'Reels & posts', 'Posts, stories & lives', 'Everything in Creator'],
+  ['Lead magnets', '10 leads', 'Unlimited', 'Unlimited'],
+  ['Instagram accounts', '1', 'Up to 5', 'Up to 5'],
+  ['Email collection', 'Yes', 'Yes', 'Yes'],
+  ['Scheduler / AI replies', '—', 'Yes', 'Yes'],
+  ['Dedicated support', '—', '—', 'Yes'],
+];
 
 export default function PricingPage() {
   const [currentPlan, setCurrentPlan] = useState<string | null>(null);
@@ -26,9 +82,9 @@ export default function PricingPage() {
       setIsLoggedIn(false);
       return;
     }
-    
+
     setIsLoggedIn(true);
-    
+
     fetch('/api/auth/me', { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => response.json())
       .then((data) => {
@@ -39,43 +95,195 @@ export default function PricingPage() {
       })
       .catch(() => {});
   }, []);
-  return <><Navbar /><PricingViewContent /><main className="pricing-page min-h-screen bg-[#fbf8f5] px-4 pb-20 pt-28 text-[#211b18]"><div className="mx-auto max-w-6xl">
-    <div className="mx-auto max-w-2xl text-center"><span className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-xs font-bold uppercase tracking-[.16em] text-orange-700">Simple plans for creators</span><h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">Start free. Grow without limits.</h1><p className="mt-5 text-base leading-7 text-zinc-600">One workspace for your profile, automations, leads, and Instagram accounts.</p></div>
-    
-    {/* House of Orange Member Banner */}
-    {isHouseOfOrange && (
-      <div className="mt-10 mx-auto max-w-2xl">
-        <HouseOfOrangeBadge variant="full" />
-      </div>
-    )}
-    
-    <div className="mt-10 grid items-stretch gap-4 lg:grid-cols-3">{plans.map((plan) => {
-      const isCurrentPlan = currentPlan === plan.id;
-      const isPro = plan.id === 'pro';
-      
-      return <article key={plan.id} className={`relative flex flex-col rounded-[24px] border p-6 shadow-sm ${plan.tone === 'brand' ? 'border-orange-300 bg-gradient-to-br from-[#ff8a65] via-[#f36f4c] to-[#e64d2e] text-white shadow-xl shadow-orange-200/80' : plan.tone === 'dark' ? 'border-zinc-800 bg-zinc-900 text-white' : 'border-orange-100 bg-white'} ${isCurrentPlan ? 'ring-2 ring-orange-500 ring-offset-2' : ''}`}>
-        {plan.badge && <span className="absolute right-4 top-4 rounded-full bg-white px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-orange-600 shadow-sm">{plan.badge}</span>}
-        {isCurrentPlan && <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-green-500 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-sm"><CheckCircle2 size={11} />Current Plan</span>}
-        <p className={`text-xs font-bold uppercase tracking-[.16em] ${plan.tone === 'light' ? 'text-orange-600' : 'text-white/80'} ${isCurrentPlan ? 'mt-6' : ''}`}>{plan.name}</p>
-        <p className={`mt-5 text-sm ${plan.tone === 'light' ? 'text-zinc-600' : 'text-white/80'}`}>{plan.eyebrow}</p>
-        <div className="mt-3 min-h-[84px]">{plan.id === 'starter' ? <><div><span className="text-5xl font-black tracking-tight">{plan.price}</span><p className="mt-1 text-sm font-semibold text-white/85">{plan.period}</p></div></> : <><span className="text-4xl font-black">{plan.price}</span>{plan.period && <span className={`ml-2 text-sm ${plan.tone === 'light' ? 'text-zinc-500' : 'text-white/65'}`}>{plan.period}</span>}</>}</div>
-        {plan.id === 'starter' && <div className="mb-3 rounded-2xl border border-white/30 bg-white/20 p-3 shadow-inner"><p className="text-sm font-black leading-5">Limited-time launch offer</p><p className="mt-1 text-xs font-semibold leading-5 text-white/90">Get Creator free for your first month, then pay only ₹99 per month.</p><p className="mt-2 text-[11px] font-medium leading-4 text-white/75">An AutoPay mandate is required; billing starts after the first month.</p></div>}
-        <ul className="mt-3 flex-1 space-y-2.5 border-t border-current/10 pt-4">{plan.features.map((feature) => <li key={feature} className={`flex gap-2 text-sm leading-6 ${plan.tone === 'light' ? 'text-zinc-700' : 'text-white/90'}`}><Check size={15} className="mt-1 shrink-0 text-orange-500" />{feature}</li>)}</ul>
-        
-        {isCurrentPlan ? (
-          <div className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold shadow-sm ${plan.tone === 'light' ? 'bg-green-100 text-green-700' : 'bg-white/20 text-white border border-white/30'}`}>
-            <CheckCircle2 size={15} />
-            {isPro ? 'Active Plan' : 'Subscribed to this plan'}
+
+  return (
+    <>
+      <Navbar />
+      <PricingViewContent />
+      <main className="min-h-screen px-4 pb-24 pt-32 text-[#141210]">
+        <div className="mx-auto max-w-6xl">
+          {/* Header */}
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF5A1F]/20 bg-[#FFF0EA] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-[#E54911]">
+              <Sparkles size={12} /> Simple plans for creators
+            </span>
+            <h1 className="mt-5 text-4xl font-extrabold tracking-[-0.03em] leading-[1.02] text-[#141210] sm:text-6xl">
+              Start free.{' '}
+              <span className="text-[#FF5A1F]">Grow without limits.</span>
+            </h1>
+            <p className="mt-5 text-base leading-7 text-[#6B6864] sm:text-lg">
+              One workspace for your storefront, Auto-DM flows, leads, and Instagram accounts.{' '}
+              <span className="font-handwriting text-2xl ml-1">cancel anytime</span>
+            </p>
           </div>
-        ) : (
-          <Link href={isLoggedIn ? plan.href : '/login'} className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold shadow-sm ${plan.tone === 'light' ? 'bg-zinc-900 text-white hover:bg-zinc-800' : 'bg-white text-orange-700 hover:bg-orange-50'} transition-colors`}>
-            {plan.id === 'starter' ? 'Start at ₹0' : plan.id === 'free' ? 'Start for free' : 'Talk to us'}
-            <ArrowRight size={15} />
-          </Link>
-        )}
-      </article>;
-    })}</div>
-    <div className="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-orange-100 bg-white p-5 text-sm leading-6 text-zinc-600"><ShieldCheck className="mt-1 shrink-0 text-orange-500" size={19} /><span><strong className="text-zinc-900">Creator billing clarity:</strong> You see ₹0 for month one, approve the recurring AutoPay mandate during checkout, and are charged ₹99/month only after the introductory month. Cancel before renewal if you do not want the paid plan.</span></div>
-    <div className="mt-16 overflow-hidden rounded-[26px] border border-orange-100 bg-white shadow-sm"><div className="border-b border-orange-100 px-6 py-5"><h2 className="text-xl font-bold">Compare plans</h2></div><div className="overflow-x-auto"><table className="w-full min-w-[720px] text-left text-sm"><thead><tr className="border-b border-orange-100 text-xs uppercase tracking-wider text-zinc-500"><th className="px-6 py-4">Feature</th><th className="px-6 py-4 text-center">Starter</th><th className="px-6 py-4 text-center text-orange-600">Creator</th><th className="px-6 py-4 text-center">Pro</th></tr></thead><tbody>{comparison.map(([feature, starter, creator, pro]) => <tr key={feature} className="border-b border-orange-50 last:border-0"><td className="px-6 py-4 font-medium text-zinc-600">{feature}</td>{[starter, creator, pro].map((value, index) => <td key={`${feature}-${index}`} className="px-6 py-4 text-center font-semibold text-zinc-900">{value}</td>)}</tr>)}</tbody></table></div></div>
-  </div></main><Footer /></>;
+
+          {/* House of Orange Member Banner */}
+          {isHouseOfOrange && (
+            <div className="mt-10 mx-auto max-w-2xl">
+              <HouseOfOrangeBadge variant="full" />
+            </div>
+          )}
+
+          {/* Pricing Cards */}
+          <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
+            {plans.map((plan) => {
+              const isCurrentPlan = currentPlan === plan.id;
+              const isSpotlight = plan.tone === 'spotlight';
+              const isPro = plan.id === 'pro';
+
+              return (
+                <article
+                  key={plan.id}
+                  className={`relative flex flex-col rounded-3xl p-8 transition-all duration-300 ${
+                    isSpotlight
+                      ? 'bg-[#141210] text-white border-2 border-[#FF5A1F] shadow-2xl shadow-[#FF5A1F]/15 lg:-translate-y-2'
+                      : 'border border-[rgba(20,18,16,0.08)] bg-white/85 backdrop-blur-md text-[#141210] shadow-xs hover:-translate-y-1 hover:bg-white hover:shadow-lg'
+                  } ${isCurrentPlan ? 'ring-2 ring-[#FF5A1F] ring-offset-2 ring-offset-[#FAF8F5]' : ''}`}
+                >
+                  {plan.badge && (
+                    <span className="absolute -top-3.5 right-6 rounded-full bg-[#FF5A1F] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md shadow-[#FF5A1F]/25">
+                      {plan.badge}
+                    </span>
+                  )}
+
+                  {isCurrentPlan && (
+                    <span className="absolute -top-3.5 left-6 flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+                      <CheckCircle2 size={12} /> Current Plan
+                    </span>
+                  )}
+
+                  <div className="flex items-center justify-between">
+                    <p
+                      className={`text-xs font-bold uppercase tracking-widest ${
+                        isSpotlight ? 'text-[#FF5A1F]' : 'text-[#E54911]'
+                      }`}
+                    >
+                      {plan.name}
+                    </p>
+                  </div>
+
+                  <p className={`mt-2 text-sm ${isSpotlight ? 'text-neutral-300' : 'text-[#6B6864]'}`}>
+                    {plan.eyebrow}
+                  </p>
+
+                  <div className="mt-6 mb-6 flex items-baseline gap-2">
+                    <span className="text-5xl font-extrabold tracking-[-0.03em]">{plan.price}</span>
+                    {plan.period && (
+                      <span className={`text-sm font-medium ${isSpotlight ? 'text-neutral-300' : 'text-[#6B6864]'}`}>
+                        {plan.period}
+                      </span>
+                    )}
+                  </div>
+
+                  {plan.id === 'starter' && (
+                    <div className="mb-6 rounded-2xl border border-[#FF5A1F]/30 bg-[#FF5A1F]/12 p-4">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
+                        Limited-time launch offer
+                      </p>
+                      <p className="mt-1 text-xs font-medium leading-5 text-neutral-200">
+                        Get Creator free for your first month, then ₹99/month. AutoPay mandate required; billing starts after month one.
+                      </p>
+                    </div>
+                  )}
+
+                  <ul
+                    className={`flex-1 space-y-3 border-t pt-6 ${
+                      isSpotlight ? 'border-white/10' : 'border-[rgba(20,18,16,0.08)]'
+                    }`}
+                  >
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className={`flex items-start gap-2.5 text-sm leading-6 ${
+                          isSpotlight ? 'text-neutral-200' : 'text-[#141210]/85'
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                            isSpotlight ? 'bg-[#FF5A1F]/20 text-[#FF5A1F]' : 'bg-[#FFF0EA] text-[#FF5A1F]'
+                          }`}
+                        >
+                          <Check size={12} strokeWidth={2.5} />
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {isCurrentPlan ? (
+                    <div
+                      className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold ${
+                        isSpotlight
+                          ? 'border border-white/20 bg-white/10 text-white'
+                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}
+                    >
+                      <CheckCircle2 size={16} />
+                      {isPro ? 'Active Plan' : 'Subscribed to this plan'}
+                    </div>
+                  ) : (
+                    <Link
+                      href={isLoggedIn ? plan.href : '/login'}
+                      className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-200 active:scale-[0.97] ${
+                        isSpotlight
+                          ? 'bg-[#FF5A1F] text-white shadow-lg shadow-[#FF5A1F]/25 hover:bg-[#E54911]'
+                          : 'border border-[#141210] bg-white text-[#141210] hover:bg-[#141210] hover:text-white'
+                      }`}
+                    >
+                      {plan.id === 'starter' ? 'Start at ₹0' : plan.id === 'free' ? 'Start for free' : 'Talk to us'}
+                      <ArrowRight size={16} />
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Billing clarity callout */}
+          <div className="mx-auto mt-10 flex max-w-3xl items-start gap-3.5 rounded-2xl border border-[rgba(20,18,16,0.08)] bg-white/80 backdrop-blur-md p-5 text-sm leading-6 text-[#6B6864]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF0EA] text-[#FF5A1F]">
+              <ShieldCheck size={18} />
+            </div>
+            <span>
+              <strong className="text-[#141210]">Creator billing clarity:</strong> You pay ₹0 for month one, approve the recurring AutoPay mandate during checkout, and are charged ₹99/month only after the introductory month. Cancel anytime before renewal.
+            </span>
+          </div>
+
+          {/* Comparison Table */}
+          <div className="mt-16 overflow-hidden rounded-3xl border border-[rgba(20,18,16,0.08)] bg-white/85 backdrop-blur-md shadow-xs">
+            <div className="border-b border-[rgba(20,18,16,0.08)] bg-[#FAF8F5]/70 px-6 py-5 sm:px-8">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#E54911]">Full Breakdown</p>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-[-0.02em] text-[#141210]">Compare plans</h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[700px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[rgba(20,18,16,0.08)] text-xs font-bold uppercase tracking-wider text-[#6B6864]">
+                    <th className="px-6 py-4 sm:px-8">Feature</th>
+                    <th className="px-6 py-4 text-center">Starter</th>
+                    <th className="bg-[#FFF0EA]/60 px-6 py-4 text-center text-[#E54911]">Creator</th>
+                    <th className="px-6 py-4 text-center">Pro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.map(([feature, starter, creator, pro]) => (
+                    <tr
+                      key={feature}
+                      className="border-b border-[rgba(20,18,16,0.06)] last:border-0 hover:bg-[#FAF8F5]/60 transition-colors"
+                    >
+                      <td className="px-6 py-4 font-semibold text-[#141210] sm:px-8">{feature}</td>
+                      <td className="px-6 py-4 text-center text-[#6B6864]">{starter}</td>
+                      <td className="bg-[#FFF0EA]/35 px-6 py-4 text-center font-bold text-[#141210]">{creator}</td>
+                      <td className="px-6 py-4 text-center text-[#6B6864]">{pro}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
 }

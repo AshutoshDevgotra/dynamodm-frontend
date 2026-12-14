@@ -46,12 +46,12 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#EADBD1] bg-[#FAF8F4] text-[#211B18]">
+    <footer className="border-t border-[rgba(20,18,16,0.08)] bg-[#FAF8F5] text-[#141210]">
       <div className="container pb-14 pt-16 sm:pb-16 sm:pt-20">
         <div className="grid grid-cols-1 gap-10 pt-3 sm:grid-cols-2 sm:pt-4 md:grid-cols-[1.8fr_1fr_1fr] md:gap-16">
           <div className="max-w-md">
             <Logo />
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[#81766E]">
+            <p className="mt-4 max-w-sm text-sm leading-7 text-[#6B6864]">
               Orange Flow helps creators monetize attention and helps businesses turn customer conversations into qualified leads with AI.
             </p>
             <div className="mt-4 flex gap-2.5">
@@ -67,7 +67,7 @@ export default function Footer() {
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E1D2C8] text-[#81766E] transition hover:border-[#F36F4C] hover:bg-white hover:text-[#F36F4C]"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(20,18,16,0.12)] text-[#6B6864] transition hover:border-[#FF5A1F] hover:bg-white hover:text-[#FF5A1F]"
                 >
                   <Icon size={15} />
                 </a>
@@ -87,11 +87,11 @@ export default function Footer() {
 
           {Object.entries(columns).map(([title, items]) => (
             <div key={title}>
-              <h4 className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#211B18]">{title}</h4>
+              <h4 className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-[#141210]">{title}</h4>
               <ul className="flex list-none flex-col gap-2">
                 {items.map((item) => (
                   <li key={item.label}>
-                    <Link href={item.href} className="text-sm text-[#81766E] transition hover:text-[#F36F4C]">
+                    <Link href={item.href} className="text-sm text-[#6B6864] transition hover:text-[#FF5A1F]">
                       {item.label}
                     </Link>
                   </li>

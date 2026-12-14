@@ -1,15 +1,39 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display, Syne } from 'next/font/google';
+import { Caveat, Playfair_Display, Plus_Jakarta_Sans, Syne } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 import MetaPixel from '../components/MetaPixel';
 import WhatsAppButton from './components/WhatsAppButton';
 
-/* ── Body font — Inter ── */
-const interFont = Inter({
+/* ── Primary Sans — Plus Jakarta Sans ── */
+const jakartaFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-sans',
+  display: 'swap',
+});
+
+/* ── Display / heading font — Plus Jakarta Sans ── */
+const displayFont = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+/* ── Brand / wordmark font — Syne ── */
+const syneFont = Syne({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  variable: '--font-syne',
+  display: 'swap',
+});
+
+/* ── Handwritten annotations — Caveat ── */
+const caveatFont = Caveat({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-handwriting',
   display: 'swap',
 });
 
@@ -22,26 +46,11 @@ const playfairFont = Playfair_Display({
   display: 'swap',
 });
 
-/* ── Display / heading font — Inter ── */
-const displayFont = Inter({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const syneFont = Syne({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-});
-
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#ffffff',
+  themeColor: '#FAF8F5',
 };
 
 export const metadata: Metadata = {
@@ -72,12 +81,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`overflow-x-hidden ${displayFont.variable} ${interFont.variable} ${playfairFont.variable} ${syneFont.variable}`}
+      className={`overflow-x-hidden ${displayFont.variable} ${jakartaFont.variable} ${playfairFont.variable} ${syneFont.variable} ${caveatFont.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="font-sans antialiased bg-[var(--bg-base)] text-[var(--text-primary)] min-h-screen w-full overflow-x-hidden"
+        className="font-sans antialiased bg-[#FAF8F5] text-[#141210] min-h-screen w-full overflow-x-hidden relative"
       >
+        {/* Fixed House of Orange ambient backdrop */}
+        <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-[#FAF8F5]" aria-hidden="true">
+          <div className="absolute -top-32 -left-32 h-[520px] w-[520px] rounded-full bg-[#FF5A1F]/10 blur-3xl" />
+          <div className="absolute top-1/3 -right-32 h-[480px] w-[480px] rounded-full bg-[#A855F7]/8 blur-3xl" />
+          <div className="absolute -bottom-32 -left-24 h-[460px] w-[460px] rounded-full bg-[#FF5A1F]/8 blur-3xl" />
+        </div>
+
         <Providers>
           {children}
           <MetaPixel />
