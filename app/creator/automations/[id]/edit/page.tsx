@@ -322,6 +322,8 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
               value={composer}
               onChange={setComposer}
               token={typeof window !== 'undefined' ? localStorage.getItem('token') ?? '' : ''}
+              openingMessage={form.openingMessage}
+              onOpeningMessageChange={(next) => setForm({ ...form, openingMessage: next })}
             />
 
             <div style={{ marginTop: 20, padding: 16, border: '1px solid var(--border-subtle)', borderRadius: 12 }}>

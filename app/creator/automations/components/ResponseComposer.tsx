@@ -34,10 +34,18 @@ export interface ResponseComposerValue {
   trackButtonClicks: boolean;
 }
 
+export interface OpeningMessageConfig {
+  enabled: boolean;
+  message: string;
+  buttonTitle: string;
+}
+
 interface ResponseComposerProps {
   value: ResponseComposerValue;
   onChange: (next: ResponseComposerValue) => void;
   token: string;
+  openingMessage?: OpeningMessageConfig;
+  onOpeningMessageChange?: (next: OpeningMessageConfig) => void;
 }
 
 /* ─── Templates ─────────────────────────────────────────────────── */
@@ -103,8 +111,16 @@ function fileIcon(mimeType: string) {
 
 /* ─── Phone mockup preview ──────────────────────────────────────── */
 
-export function PhonePreview({ value, preMessages = [] }: { value: ResponseComposerValue; preMessages?: string[] }) {
-  const hasContent = value.responseMessage.trim() || value.buttons.length > 0 || value.attachment;
+export function PhonePreview({
+  value,
+  preMessages = [],
+  openingMessage,
+}: {
+  value: ResponseComposerValue;
+  preMessages?: string[];
+  openingMessage?: OpeningMessageConfig;
+}) {
+  const hasContent = value.responseMessage.trim() || value.buttons.length > 0 || value.attachment || openingMessage?.enabled;
   const activeButtons = value.buttons.filter((b) => b.title.trim() && b.url.trim());
 
   return (
@@ -149,6 +165,31 @@ export function PhonePreview({ value, preMessages = [] }: { value: ResponseCompo
                   {message}
                 </div>
               ))}
+
+              {openingMessage?.enabled && (
+                <>
+                  <div
+                    className="max-w-[90%] self-end rounded-[14px] rounded-br-[4px] px-3 py-2 text-[11px] leading-[1.6] text-white"
+                    style={{ background: '#0084FF', wordBreak: 'break-word', whiteSpace: 'pre-wrap' }}
+                  >
+                    {openingMessage.message || "Hey! Tap below and I'll send the link right over 👇"}
+                  </div>
+                  <div
+                    className="w-full overflow-hidden rounded-[12px] self-end"
+                    style={{ background: '#2C2C2E', border: '1px solid rgba(255,255,255,0.10)' }}
+                  >
+                    <div className="px-3 py-2 text-center text-[10px] font-semibold text-[#0084FF]">
+                      {openingMessage.buttonTitle || 'Send me'}
+                    </div>
+                  </div>
+                  <div
+                    className="max-w-[85%] self-start rounded-[14px] rounded-bl-[4px] px-3 py-1.5 text-[10px] font-medium text-white/90"
+                    style={{ background: '#2C2C2E' }}
+                  >
+                    {openingMessage.buttonTitle || 'Send me'}
+                  </div>
+                </>
+              )}
 
               {value.responseMessage.trim() && (
                 <div
@@ -210,7 +251,7 @@ export function PhonePreview({ value, preMessages = [] }: { value: ResponseCompo
 
 /* ─── Main Component ────────────────────────────────────────────── */
 
-export default function ResponseComposer({ value, onChange, token }: ResponseComposerProps) {
+export default function ResponseComposer({ value, onChange, token, openingMessage, onOpeningMessageChange }: ResponseComposerProps) {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [activeEmojiGroup, setActiveEmojiGroup] = useState(0);
   const [showTemplates, setShowTemplates] = useState(false);
@@ -571,10 +612,65 @@ export default function ResponseComposer({ value, onChange, token }: ResponseCom
           </div>
         </div>
 
+        {/* ── 2-Step Reply Button (Before Link) ──────────────────── */}
+        {openingMessage && onOpeningMessageChange && (
+          <div className="rounded-[14px] border border-[rgba(255,90,31,0.24)] bg-[#FFF0EA]/55 p-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <div className="text-[12px] font-bold text-[#141210]">
+                  2-Step Reply Button <span className="text-[11px] font-semibold text-[#E54911]">(Organic Engagement)</span>
+                </div>
+                <p className="mt-0.5 text-[11px] text-[#6B6864]">
+                  Send a button (e.g. &ldquo;Send me&rdquo;) first so the follower replies from their side before receiving your link.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpeningMessageChange({ ...openingMessage, enabled: !openingMessage.enabled })}
+                className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  openingMessage.enabled
+                    ? 'bg-[#FF5A1F] text-white'
+                    : 'border border-[#FF5A1F]/30 bg-white text-[#E54911] hover:bg-[#FFF0EA]'
+                }`}
+              >
+                {openingMessage.enabled ? 'Enabled ✓' : '+ Add Reply Button'}
+              </button>
+            </div>
+
+            {openingMessage.enabled && (
+              <div className="mt-3 space-y-2.5 border-t border-[#FF5A1F]/15 pt-3">
+                <div>
+                  <label className="mb-1 block text-[11px] font-semibold text-[#141210]">Opening DM message</label>
+                  <textarea
+                    rows={2}
+                    className="input-field text-[12px]"
+                    value={openingMessage.message}
+                    onChange={(e) => onOpeningMessageChange({ ...openingMessage, message: e.target.value })}
+                    placeholder="Hey! Tap below and I'll send the link right over 👇"
+                  />
+                </div>
+                <div>
+                  <div className="mb-1 flex items-center justify-between">
+                    <label className="text-[11px] font-semibold text-[#141210]">Button text (sent from follower&apos;s side on tap)</label>
+                    <span className="text-[10px] text-[#6B6864]">{openingMessage.buttonTitle.length}/20</span>
+                  </div>
+                  <input
+                    className="input-field text-[12px]"
+                    maxLength={20}
+                    value={openingMessage.buttonTitle}
+                    onChange={(e) => onOpeningMessageChange({ ...openingMessage, buttonTitle: e.target.value })}
+                    placeholder="Send me"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
       </div>
 
       {/* ── Right: Phone preview ── */}
-      <PhonePreview value={value} />
+      <PhonePreview value={value} openingMessage={openingMessage} />
     </div>
   );
 }

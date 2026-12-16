@@ -300,6 +300,8 @@ export default function NewAutomationPage() {
               value={composer}
               onChange={setComposer}
               token={token}
+              openingMessage={form.openingMessage}
+              onOpeningMessageChange={(next) => setForm({ ...form, openingMessage: next })}
             />
 
             <div style={{ marginTop: 20, padding: 16, border: '1px solid var(--border-subtle)', borderRadius: 12 }}>
