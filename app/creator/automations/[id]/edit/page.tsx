@@ -40,6 +40,7 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
     followRequiredMessage: string;
     delaySeconds: number;
     preDms: { type: 'FOLLOW' | 'EMAIL'; message: string }[];
+    openingMessage: { enabled: boolean; message: string; buttonTitle: string };
   }>({
     name: '',
     keyword: '',
@@ -51,6 +52,11 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
     followRequiredMessage: 'Follow us.',
     delaySeconds: 0,
     preDms: [],
+    openingMessage: {
+      enabled: false,
+      message: "Hey! Thanks for commenting. Tap the button below and I'll send the link right over 👇",
+      buttonTitle: 'Send me',
+    },
   });
 
   useEffect(() => {
@@ -95,6 +101,11 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
             followRequiredMessage: 'Follow us.',
             delaySeconds: Math.min(60, Math.max(0, Number(rule.delaySeconds) || 0)),
             preDms: Array.isArray(rule.preDms) ? rule.preDms : [],
+            openingMessage: {
+              enabled: Boolean(rule.openingMessage?.enabled),
+              message: rule.openingMessage?.message || "Hey! Thanks for commenting. Tap the button below and I'll send the link right over 👇",
+              buttonTitle: rule.openingMessage?.buttonTitle || 'Send me',
+            },
           });
 
           // Populate composer from stored primaryDm and attachment
@@ -332,6 +343,60 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
               <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 16 }}><input type="checkbox" checked={form.preDms.some((item) => item.type === 'EMAIL')} onChange={(event) => setForm({ ...form, preDms: event.target.checked ? [{ type: 'EMAIL', message: 'Reply with a valid email address, like user@gmail.com, and I will send you updates.' }] : form.preDms.filter((item) => item.type !== 'EMAIL') })} /><span style={{ fontSize: 13, fontWeight: 650 }}>Collect email before sending the main DM</span></div>
               {form.preDms.some((item) => item.type === 'EMAIL') && <><textarea className="input-field" rows={3} style={{ marginTop: 12 }} value={form.preDms.find((item) => item.type === 'EMAIL')?.message || ''} onChange={(event) => setForm({ ...form, preDms: form.preDms.map((item) => item.type === 'EMAIL' ? { ...item, message: event.target.value } : item) })} placeholder="Reply with a valid email address, like user@gmail.com, and I will send you updates." /><p style={{ color: 'var(--text-muted)', fontSize: 12, lineHeight: 1.5, margin: '8px 0 0' }}>Valid replies are saved to Leads.</p></>}
             </div>
+            <div style={{ padding: 16, marginBottom: 24, background: 'rgba(255,90,31,0.06)', border: '1px solid rgba(255,90,31,0.22)', borderRadius: 12 }}>
+              <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                <MessageCircle size={18} color="#FF5A1F" />
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: 13 }}>Opening engagement button (2-step organic DM)</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: 12, lineHeight: 1.5, marginTop: 4 }}>
+                    Send a friendly opening DM with a tap-to-reply button (e.g. &ldquo;Send me&rdquo;). When the follower taps it, Instagram registers two-way engagement from their side before your link DM is sent.
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 14 }}>
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 650 }}>Ask follower to tap button before sending link</div>
+                  <div style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 3 }}>
+                    {form.openingMessage.enabled ? 'On — follower taps your button first, then receives the link.' : 'Off — link DM is sent immediately.'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setForm({ ...form, openingMessage: { ...form.openingMessage, enabled: !form.openingMessage.enabled } })}
+                  aria-pressed={form.openingMessage.enabled}
+                  style={{ flexShrink: 0, width: 48, height: 28, padding: 2, border: `1px solid ${form.openingMessage.enabled ? 'var(--brand-from)' : 'var(--border-strong)'}`, borderRadius: 999, background: form.openingMessage.enabled ? 'var(--brand-from)' : 'var(--bg-subtle)', cursor: 'pointer', transition: 'all 0.2s' }}
+                >
+                  <span style={{ display: 'block', width: 22, height: 22, borderRadius: '50%', background: '#fff', transform: `translateX(${form.openingMessage.enabled ? 18 : 0}px)`, transition: 'transform 0.2s', boxShadow: '0 1px 3px rgba(0,0,0,.2)' }} />
+                </button>
+              </div>
+              {form.openingMessage.enabled && (
+                <div style={{ marginTop: 14, display: 'grid', gap: 10 }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>Opening DM message</label>
+                    <textarea
+                      className="input-field"
+                      rows={2}
+                      value={form.openingMessage.message}
+                      onChange={(e) => setForm({ ...form, openingMessage: { ...form.openingMessage, message: e.target.value } })}
+                      placeholder="Hey! Tap below and I'll send the link right over 👇"
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6 }}>
+                      Reply button text (max 20 chars)
+                    </label>
+                    <input
+                      className="input-field"
+                      maxLength={20}
+                      value={form.openingMessage.buttonTitle}
+                      onChange={(e) => setForm({ ...form, openingMessage: { ...form.openingMessage, buttonTitle: e.target.value } })}
+                      placeholder="Send me"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
             <div style={{ padding: 16, marginBottom: 24, background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.25)', borderRadius: 12 }}>
               <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}><Users size={18} color="#4ade80" /><div><div style={{ fontWeight: 700, fontSize: 13 }}>Follow-to-unlock</div><div style={{ color: 'var(--text-muted)', fontSize: 12, lineHeight: 1.5, marginTop: 4 }}>Followers receive the link/PDF. Everyone else gets a friendly prompt to follow first.</div></div></div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 14 }}>
