@@ -14,13 +14,13 @@ const plans = [
     name: '7-Day Trial',
     price: 'Free',
     period: 'for 7 days',
-    eyebrow: 'For creators getting started',
+    eyebrow: 'Try everything before you pay',
     features: [
-      'Link-in-bio Store',
-      'Unlimited AutoDMs on Reels & Posts',
-      'Collect up to 10 leads with Lead Magnets',
-      'Advanced AutoDM flows (ask to follow, email collection, and more)',
-      'Monetization apps',
+      'Meta-approved Auto-DM with 2-step reply button (follower replies first)',
+      'Auto comment reply + DM on Reels & Posts',
+      'Direct link delivery for products, stores & UGC ads',
+      'Follow-first prompt & email lead capture (up to 10 leads)',
+      'Link-in-bio Storefront',
     ],
     href: '/signup',
     tone: 'light',
@@ -30,15 +30,16 @@ const plans = [
     name: 'Basic',
     price: '₹99',
     period: 'first month, then ₹499/mo',
-    eyebrow: 'Everything in Starter, plus',
+    eyebrow: 'Full Instagram marketing & automation',
     badge: 'Most Popular',
     features: [
-      'Unlimited AutoDM across posts, stories, and lives',
-      'Advanced AutoDM flows with follow-ups',
-      'Connect up to 5 Instagram accounts',
-      'Unlimited Leads via Lead Magnets',
-      'Digital products, courses, bookings, and events',
-      'Instagram & Facebook scheduler, AI replies, comment moderation, and Brand Collab',
+      '2-step organic reply button — follower taps first to protect your account',
+      'Auto-DM across Posts, Reels, Stories, Live comments & Direct DMs',
+      'Auto public comment replies (multi-variant) + instant DM delivery',
+      'Follow-first gate + "Thanks for following!" message & product links',
+      'Unlimited email & follower lead capture for every launch',
+      'Direct website/checkout links for Brands & UGC ads to drive sales',
+      'Connect up to 5 Instagram accounts + Creator Storefront',
     ],
     href: '/creator/subscription?plan=starter',
     tone: 'spotlight',
@@ -48,12 +49,12 @@ const plans = [
     name: 'Pro',
     price: "Let's talk",
     period: 'Custom',
-    eyebrow: 'Tailored solutions for teams & brands',
+    eyebrow: 'For brands, agencies & UGC ad teams',
     features: [
-      'Everything in Creator',
-      'Custom Landing Pages',
-      'Dedicated Growth Manager',
-      'Dedicated Ads Manager',
+      'Everything in Basic for high-volume campaigns',
+      'Direct product launch broadcasts & UGC ad comment funnels',
+      'Custom Landing Pages & Brand AI Context Bot',
+      'Dedicated Growth Manager & Ads Manager',
       'Dedicated WhatsApp Group for Support',
     ],
     href: '/contact',
@@ -62,12 +63,12 @@ const plans = [
 ];
 
 const comparison = [
-  ['Link-in-bio store', 'Yes', 'Yes', 'Yes'],
-  ['AutoDMs', 'Reels & posts', 'Posts, stories & lives', 'Everything in Basic'],
-  ['Lead magnets', '10 leads', 'Unlimited', 'Unlimited'],
+  ['Meta-approved 2-step reply button', 'Yes', 'Yes', 'Yes'],
+  ['Auto comment reply + DM', 'Reels & posts', 'Posts, stories, live & DMs', 'Everything in Basic'],
+  ['Follow-first & email lead capture', '10 leads', 'Unlimited', 'Unlimited'],
+  ['UGC ads & direct product links', 'Yes', 'Yes', 'Yes'],
   ['Instagram accounts', '1', 'Up to 5', 'Up to 5'],
-  ['Email collection', 'Yes', 'Yes', 'Yes'],
-  ['Scheduler / AI replies', '—', 'Yes', 'Yes'],
+  ['Creator Storefront & links', 'Yes', 'Yes', 'Yes'],
   ['Dedicated support', '—', '—', 'Yes'],
 ];
 
@@ -237,6 +238,31 @@ export default function PricingPage() {
                 </article>
               );
             })}
+          </div>
+
+          {/* What You Get: Creators, Brands & UGC Ads */}
+          <div className="mt-14 rounded-3xl border border-[rgba(20,18,16,0.08)] bg-white/85 backdrop-blur-md p-6 sm:p-8 shadow-xs">
+            <div className="mb-6 text-center">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#E54911]">Direct Instagram Marketing</p>
+              <h2 className="mt-1 text-2xl font-extrabold tracking-[-0.02em] text-[#141210]">
+                Built to turn every comment, story &amp; UGC ad into sales
+              </h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { title: 'Policy-Safe 2-Step Reply', desc: 'Send a tap-to-reply button first so followers message from their side before your link DM arrives — natural two-way engagement.' },
+                { title: 'Every Instagram Surface', desc: 'Automate Direct DMs, Posts, Reels, Stories, Live comments, and public comment replies from one place.' },
+                { title: 'Follow-First + Thank You', desc: 'Convert commenters into followers first, then send a warm "Thanks for following!" DM with your product or resource.' },
+                { title: 'Email & Lead Generation', desc: 'Capture emails and follower leads automatically on every comment, turning audience interest into owned contacts.' },
+                { title: 'Brands & New Launches', desc: 'Send followers straight to your new product drops, offers, or storefront links without losing them to bio links.' },
+                { title: 'UGC Ads → Direct Sales', desc: 'Attach website and checkout product links directly to UGC ad comment triggers to capture buyers at peak intent.' },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-[rgba(20,18,16,0.08)] bg-[#FAF8F5]/80 p-5">
+                  <h3 className="text-sm font-bold text-[#141210]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-5 text-[#6B6864]">{item.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Billing clarity callout */}
