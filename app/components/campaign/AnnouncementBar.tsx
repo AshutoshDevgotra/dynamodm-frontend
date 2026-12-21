@@ -38,7 +38,7 @@ export default function AnnouncementBar() {
           <span className="text-[#FFA800]">Creator Launch Offer</span>
         </span>
         <span className="hidden sm:inline text-white/60">·</span>
-        <span>1 month free, then ₹99/month</span>
+        <span>7-day trial · Basic ₹99 first month, then ₹499/month</span>
         <Link
           href="/pricing"
           onClick={() => trackCampaignCTA('announcement_bar_claim', 'pro')}

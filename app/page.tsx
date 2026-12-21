@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 };
 
 const plans = [
-  { name: 'Starter', price: 'Free', suffix: 'forever', body: 'For those wanting to grow.', features: ['Link-in-bio Store', 'Unlimited AutoDMs on Reels & Posts', 'Collect up to 10 leads with Lead Magnets'], href: '/signup', featured: false },
-  { name: 'Creator', price: '₹0', suffix: 'first month · then ₹99/month', body: 'Everything in Starter, plus up to 5 Instagram accounts.', features: ['Unlimited AutoDM across posts, stories, and lives', 'Unlimited Leads via Lead Magnets', 'Scheduler, AI replies, and comment moderation'], href: '/pricing', featured: true },
+  { name: '7-Day Trial', price: 'Free', suffix: 'for 7 days', body: 'Try OrangeFlow for 7 days — no free-forever plan.', features: ['Link-in-bio Store', 'Unlimited AutoDMs on Reels & Posts', 'Collect up to 10 leads with Lead Magnets'], href: '/signup', featured: false },
+  { name: 'Basic', price: '₹99', suffix: 'first month · then ₹499/month', body: 'Everything in Trial, plus up to 5 Instagram accounts.', features: ['Unlimited AutoDM across posts, stories, and lives', 'Unlimited Leads via Lead Magnets', 'Scheduler, AI replies, and comment moderation'], href: '/pricing', featured: true },
   { name: 'Pro', price: "Let's talk", suffix: '', body: 'Tailored solutions to fit your needs.', features: ['Custom Landing Pages', 'Dedicated Growth Manager', 'Dedicated Ads Manager', 'Dedicated WhatsApp support'], href: '/contact', featured: false },
 ];
 
@@ -48,7 +48,7 @@ export default function HomePage() {
         <div className="of-centered-heading">
           <SectionLabel>PRICING THAT SCALES WITH YOU</SectionLabel>
           <h2>Start small.<br /><em>Grow into it.</em></h2>
-          <p>Start Creator free for one month, then keep the full workspace at ₹99/month. <span className="font-handwriting text-2xl ml-1">no hidden fees</span></p>
+          <p>Start with a 7-day trial. Basic plan is ₹99 for the first month, then ₹499/month. <span className="font-handwriting text-2xl ml-1">no hidden fees</span></p>
         </div>
 
         <div className="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
@@ -89,7 +89,7 @@ export default function HomePage() {
                     Limited-time launch offer
                   </p>
                   <p className="mt-1 text-xs font-medium leading-5 text-neutral-200">
-                    Creator is free for your first month, then ₹99/month. AutoPay starts after the introductory month.
+                    Basic is ₹99 for your first month, then ₹499/month. AutoPay starts after the introductory month.
                   </p>
                 </div>
               )}
@@ -113,7 +113,7 @@ export default function HomePage() {
                     : 'border border-[#141210] bg-white text-[#141210] hover:bg-[#141210] hover:text-white'
                 }`}
               >
-                {plan.name === 'Starter' ? 'Start for free' : 'Choose plan'} <ArrowUpRight size={16} />
+                {plan.name === '7-Day Trial' ? 'Start 7-day trial' : plan.name === 'Basic' ? 'Start at ₹99' : 'Choose plan'} <ArrowUpRight size={16} />
               </Link>
             </article>
           ))}

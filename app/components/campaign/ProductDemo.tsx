@@ -150,7 +150,7 @@ export default function ProductDemo() {
                     className="rounded-xl rounded-tr-sm px-3 py-2.5 text-[13px] text-white"
                     style={{ background: 'rgba(255,120,0,0.25)' }}
                   >
-                    Hey! Here's your Creator offer link — free for your first month, then ₹99/month.
+                    Hey! Start your 7-day trial — Basic is ₹99 for your first month, then ₹499/month.
                     Get started at orangeflow.in/pricing 🎉
                   </div>
                   <div className="mt-2.5 flex items-center justify-between text-[10px]" style={{ color: 'rgba(255,255,255,0.40)' }}>

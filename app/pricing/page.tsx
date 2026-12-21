@@ -11,9 +11,9 @@ import { HouseOfOrangeBadge } from '../../components/ui/HouseOfOrangeBadge';
 const plans = [
   {
     id: 'free',
-    name: 'Starter',
+    name: '7-Day Trial',
     price: 'Free',
-    period: 'Forever',
+    period: 'for 7 days',
     eyebrow: 'For creators getting started',
     features: [
       'Link-in-bio Store',
@@ -27,9 +27,9 @@ const plans = [
   },
   {
     id: 'starter',
-    name: 'Creator',
-    price: '₹0',
-    period: 'first month, then ₹99/mo',
+    name: 'Basic',
+    price: '₹99',
+    period: 'first month, then ₹499/mo',
     eyebrow: 'Everything in Starter, plus',
     badge: 'Most Popular',
     features: [
@@ -63,7 +63,7 @@ const plans = [
 
 const comparison = [
   ['Link-in-bio store', 'Yes', 'Yes', 'Yes'],
-  ['AutoDMs', 'Reels & posts', 'Posts, stories & lives', 'Everything in Creator'],
+  ['AutoDMs', 'Reels & posts', 'Posts, stories & lives', 'Everything in Basic'],
   ['Lead magnets', '10 leads', 'Unlimited', 'Unlimited'],
   ['Instagram accounts', '1', 'Up to 5', 'Up to 5'],
   ['Email collection', 'Yes', 'Yes', 'Yes'],
@@ -181,7 +181,7 @@ export default function PricingPage() {
                         Limited-time launch offer
                       </p>
                       <p className="mt-1 text-xs font-medium leading-5 text-neutral-200">
-                        Get Creator free for your first month, then ₹99/month. AutoPay mandate required; billing starts after month one.
+                        Start Basic at ₹99 for your first month, then ₹499/month. AutoPay mandate required; recurring billing starts after month one.
                       </p>
                     </div>
                   )}
@@ -230,7 +230,7 @@ export default function PricingPage() {
                           : 'border border-[#141210] bg-white text-[#141210] hover:bg-[#141210] hover:text-white'
                       }`}
                     >
-                      {plan.id === 'starter' ? 'Start at ₹0' : plan.id === 'free' ? 'Start for free' : 'Talk to us'}
+                      {plan.id === 'starter' ? 'Start at ₹99' : plan.id === 'free' ? 'Start 7-day trial' : 'Talk to us'}
                       <ArrowRight size={16} />
                     </Link>
                   )}
@@ -245,7 +245,7 @@ export default function PricingPage() {
               <ShieldCheck size={18} />
             </div>
             <span>
-              <strong className="text-[#141210]">Creator billing clarity:</strong> You pay ₹0 for month one, approve the recurring AutoPay mandate during checkout, and are charged ₹99/month only after the introductory month. Cancel anytime before renewal.
+              <strong className="text-[#141210]">Creator billing clarity:</strong> New accounts get a 7-day free trial (no free-forever plan). The Basic plan starts at ₹99 for month one, then renews at ₹499/month after the introductory month. Cancel anytime before renewal.
             </span>
           </div>
 
@@ -260,8 +260,8 @@ export default function PricingPage() {
                 <thead>
                   <tr className="border-b border-[rgba(20,18,16,0.08)] text-xs font-bold uppercase tracking-wider text-[#6B6864]">
                     <th className="px-6 py-4 sm:px-8">Feature</th>
-                    <th className="px-6 py-4 text-center">Starter</th>
-                    <th className="bg-[#FFF0EA]/60 px-6 py-4 text-center text-[#E54911]">Creator</th>
+                    <th className="px-6 py-4 text-center">7-Day Trial</th>
+                    <th className="bg-[#FFF0EA]/60 px-6 py-4 text-center text-[#E54911]">Basic</th>
                     <th className="px-6 py-4 text-center">Pro</th>
                   </tr>
                 </thead>

@@ -7,11 +7,11 @@ const faqs = [
   },
   {
     q: 'What does the Creator offer include?',
-    a: 'New Creator subscribers get the full plan free for their first month. From the second billing cycle, the plan renews at ₹99/month.',
+    a: 'New accounts start with a 7-day free trial. The Basic plan is ₹99 for the first month, and renews at ₹499/month from the second billing cycle.',
   },
   {
     q: 'What happens after the first month?',
-    a: 'The subscription renews at ₹99/month. This is disclosed before checkout, and you must confirm the recurring AutoPay charge.',
+    a: 'The subscription renews at ₹499/month after the ₹99 first month. This is disclosed before checkout, and you must confirm the recurring AutoPay charge.',
   },
   {
     q: 'Will my existing subscription be changed?',
