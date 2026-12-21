@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 };
 
 const plans = [
-  { name: '7-Day Trial', price: 'Free', suffix: 'for 7 days', body: 'Try OrangeFlow for 7 days — no free-forever plan.', features: ['2-step reply button (follower replies first)', 'Auto comment reply + DM on Reels & Posts', 'Follow-first & email lead capture (10 leads)'], href: '/signup', featured: false },
-  { name: 'Basic', price: '₹99', suffix: 'first month · then ₹499/month', body: 'Full Instagram marketing for creators & brands.', features: ['Auto-DM on Posts, Reels, Stories, Live & Direct DMs', 'Follow-first + "Thanks for following!" & product links', 'Unlimited email/lead capture & UGC ad product links'], href: '/pricing', featured: true },
+  { name: '7-Day Trial', price: 'Free', suffix: 'for 7 days', body: 'Try OrangeFlow for 7 days — no free-forever plan.', features: ['2-step reply button (follower replies first)', 'Keyword triggers on Reels, Posts & Direct DMs', 'Follow-first & email lead capture (10 leads)'], href: '/signup', featured: false },
+  { name: 'Basic', price: '₹99', suffix: 'first month · then ₹499/month', body: 'Full Instagram marketing for creators & brands.', features: ['Trigger words in Direct DMs, Posts, Reels, Stories & Live', 'Follow-first + "Thanks for following!" & product links', 'Unlimited email/lead capture & UGC ad product links'], href: '/pricing', featured: true },
   { name: 'Pro', price: "Let's talk", suffix: '', body: 'Tailored solutions for brands & UGC ad teams.', features: ['High-volume product launch & UGC ad funnels', 'Custom Landing Pages & AI Brand Context Bot', 'Dedicated Growth, Ads & WhatsApp Support'], href: '/contact', featured: false },
 ];
 

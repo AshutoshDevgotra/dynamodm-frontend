@@ -17,7 +17,7 @@ const plans = [
     eyebrow: 'Try everything before you pay',
     features: [
       'Meta-approved Auto-DM with 2-step reply button (follower replies first)',
-      'Auto comment reply + DM on Reels & Posts',
+      'Auto comment reply + DM on Reels, Posts & Direct DM keywords',
       'Direct link delivery for products, stores & UGC ads',
       'Follow-first prompt & email lead capture (up to 10 leads)',
       'Link-in-bio Storefront',
@@ -34,7 +34,7 @@ const plans = [
     badge: 'Most Popular',
     features: [
       '2-step organic reply button — follower taps first to protect your account',
-      'Auto-DM across Posts, Reels, Stories, Live comments & Direct DMs',
+      'Keyword-triggered automation on Direct DMs, Posts, Reels, Stories & Live comments',
       'Auto public comment replies (multi-variant) + instant DM delivery',
       'Follow-first gate + "Thanks for following!" message & product links',
       'Unlimited email & follower lead capture for every launch',
@@ -251,7 +251,7 @@ export default function PricingPage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 { title: 'Policy-Safe 2-Step Reply', desc: 'Send a tap-to-reply button first so followers message from their side before your link DM arrives — natural two-way engagement.' },
-                { title: 'Every Instagram Surface', desc: 'Automate Direct DMs, Posts, Reels, Stories, Live comments, and public comment replies from one place.' },
+                { title: 'Every Instagram Surface', desc: 'Whenever someone sends a trigger word in your Direct DMs — or comments on a Post, Reel, Story, or Live — your automation and public reply fire instantly.' },
                 { title: 'Follow-First + Thank You', desc: 'Convert commenters into followers first, then send a warm "Thanks for following!" DM with your product or resource.' },
                 { title: 'Email & Lead Generation', desc: 'Capture emails and follower leads automatically on every comment, turning audience interest into owned contacts.' },
                 { title: 'Brands & New Launches', desc: 'Send followers straight to your new product drops, offers, or storefront links without losing them to bio links.' },
