@@ -1,47 +1,42 @@
 import type { Metadata, Viewport } from 'next';
-import { Caveat, Playfair_Display, Plus_Jakarta_Sans, Syne } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Providers } from './providers';
 import MetaPixel from '../components/MetaPixel';
 import WhatsAppButton from './components/WhatsAppButton';
 
-/* ── Primary Sans — Plus Jakarta Sans ── */
-const jakartaFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+/* ── Primary Sans & Display — Plus Jakarta Sans ── */
+const jakartaFont = localFont({
+  src: './fonts/plus-jakarta-sans.woff2',
+  weight: '400 800',
+  style: 'normal',
   variable: '--font-sans',
   display: 'swap',
 });
 
-/* ── Display / heading font — Plus Jakarta Sans ── */
-const displayFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
 /* ── Brand / wordmark font — Syne ── */
-const syneFont = Syne({
-  subsets: ['latin'],
-  weight: ['700', '800'],
+const syneFont = localFont({
+  src: './fonts/syne.woff2',
+  weight: '700 800',
+  style: 'normal',
   variable: '--font-syne',
   display: 'swap',
 });
 
 /* ── Handwritten annotations — Caveat ── */
-const caveatFont = Caveat({
-  subsets: ['latin'],
-  weight: ['600', '700'],
+const caveatFont = localFont({
+  src: './fonts/caveat.woff2',
+  weight: '600 700',
+  style: 'normal',
   variable: '--font-handwriting',
   display: 'swap',
 });
 
 /* ── Serif italic accent — Playfair Display ── */
-const playfairFont = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  style: ['italic'],
+const playfairFont = localFont({
+  src: './fonts/playfair-display-italic.woff2',
+  weight: '400 700',
+  style: 'italic',
   variable: '--font-serif',
   display: 'swap',
 });
@@ -82,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`overflow-x-hidden ${displayFont.variable} ${jakartaFont.variable} ${playfairFont.variable} ${syneFont.variable} ${caveatFont.variable}`}
+      className={`overflow-x-hidden ${jakartaFont.variable} ${playfairFont.variable} ${syneFont.variable} ${caveatFont.variable}`}
     >
       <body
         suppressHydrationWarning
