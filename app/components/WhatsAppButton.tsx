@@ -20,8 +20,9 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="group fixed bottom-6 right-4 z-[65] flex items-center gap-2.5 overflow-hidden rounded-full shadow-lg transition-all duration-300 sm:right-6"
+      className="group fixed right-4 z-[65] flex items-center gap-2.5 overflow-hidden rounded-full shadow-lg transition-all duration-300 sm:right-6"
       style={{
+        bottom: 'calc(20px + env(safe-area-inset-bottom, 0px))',
         background: '#25D366',
         boxShadow: '0 4px 20px rgba(37,211,102,0.40)',
         textDecoration: 'none',

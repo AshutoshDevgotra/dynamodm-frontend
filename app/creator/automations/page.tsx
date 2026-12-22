@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Plus, Zap, ToggleLeft, ToggleRight, Edit, Trash2, MessageCircle, Target, Clock, Link2, Users, Sparkles, Bot } from 'lucide-react';
+import { Plus, Zap, ToggleLeft, ToggleRight, Edit, Trash2, MessageCircle, Target, Clock, Link2, Users, Sparkles, Bot, Search } from 'lucide-react';
 import { toast } from '../../components/ui/Toaster';
 import FeatureBanner from '../../components/creator/FeatureBanner';
 import KnowledgeBasePanel from './components/KnowledgeBasePanel';
@@ -41,6 +41,8 @@ export default function AutomationsPage() {
   const [accounts, setAccounts] = useState<InstagramAccount[]>([]);
   const [selectedAccountId, setSelectedAccountId] = useState<string>('all');
   const [activeTab, setActiveTab] = useState<'rules' | 'knowledge_base'>('rules');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'paused'>('all');
 
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : '';
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
@@ -112,6 +114,14 @@ export default function AutomationsPage() {
       toast(error instanceof Error ? error.message : 'Unable to delete automation.', 'error');
     }
   };
+
+  const visibleAutomations = automations.filter((a) => {
+    if (statusFilter === 'active' && !a.isActive) return false;
+    if (statusFilter === 'paused' && a.isActive) return false;
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    return a.name.toLowerCase().includes(q) || (a.keywords || []).some((k) => k.toLowerCase().includes(q));
+  });
 
   const triggerLabels: Record<string, string> = { comment: 'Post or Reel Comment', keyword: 'Post or Reel Comment', story_reply: 'Story Reply', live_comment: 'Live Comment', dm: 'Direct Message' };
 
@@ -219,6 +229,21 @@ export default function AutomationsPage() {
         </div>
       )}
 
+      {!loading && automations.length > 0 && (
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: 16 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, flex: '1 1 220px', maxWidth: 360, padding: '9px 12px', borderRadius: 999, border: '1px solid var(--border-default)', background: 'var(--bg-card)' }}>
+            <Search size={15} color="var(--text-muted)" aria-hidden="true" />
+            <input value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search by name or keyword…" aria-label="Search automations" style={{ border: 0, outline: 0, background: 'transparent', fontSize: 13, width: '100%', color: 'var(--text-primary)' }} />
+          </label>
+          {(['all', 'active', 'paused'] as const).map((s) => (
+            <button key={s} type="button" onClick={() => setStatusFilter(s)} aria-pressed={statusFilter === s}
+              className={statusFilter === s ? 'btn-primary' : 'btn-secondary'} style={{ fontSize: 13, padding: '7px 16px', textTransform: 'capitalize' }}>
+              {s === 'all' ? `All (${automations.length})` : s === 'active' ? `Active (${automations.filter((a) => a.isActive).length})` : `Paused (${automations.filter((a) => !a.isActive).length})`}
+            </button>
+          ))}
+        </div>
+      )}
+
       {loading ? (
         <div className="flex justify-center py-20"><div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[var(--brand-border)] border-t-[var(--brand-from)]" /></div>
       ) : automations.length === 0 ? (
@@ -232,9 +257,15 @@ export default function AutomationsPage() {
             </Link>
           </div>
         </motion.div>
+      ) : visibleAutomations.length === 0 ? (
+        <div className="creator-card creator-empty-state">
+          <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>No automations match</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: 14, marginBottom: 16 }}>Try a different search, or clear the status filter.</p>
+          <button type="button" className="btn-secondary" onClick={() => { setSearchQuery(''); setStatusFilter('all'); }}>Clear search &amp; filters</button>
+        </div>
       ) : (
         <div className="creator-list">
-          {automations.map((auto, i) => (
+          {visibleAutomations.map((auto, i) => (
             <motion.div key={auto._id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
               <div className="creator-card creator-card--padded automation-card">
                 <div className="creator-list__row">
@@ -245,8 +276,9 @@ export default function AutomationsPage() {
                   <div className="creator-list__content">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
                       <h3 style={{ fontSize: 15, fontWeight: 700 }}>{auto.name}</h3>
-                      <span className={`badge ${auto.isActive ? 'badge-success' : ''}`} style={!auto.isActive ? { background: 'var(--bg-card)', color: 'var(--text-muted)', border: '1px solid var(--border-subtle)' } : {}}>
-                        {auto.isActive ? 'Active' : 'Paused'}
+                      <span className={`badge ${auto.isActive ? 'badge-success' : ''}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, ...(!auto.isActive ? { background: 'var(--bg-subtle)', color: 'var(--text-secondary)', border: '1px solid var(--border-default)' } : {}) }}>
+                        <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: '50%', background: auto.isActive ? 'var(--success)' : 'var(--text-muted)' }} />
+                        {auto.isActive ? 'Active — sending DMs' : 'Paused — not sending'}
                       </span>
                     </div>
 

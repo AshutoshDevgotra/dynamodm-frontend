@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import {
   FileText, Image, Link2, Plus, Smile, Trash2, Upload, X,
-  ChevronDown, ChevronUp, Sparkles,
+  ChevronDown, ChevronUp, Sparkles, Gift, ShoppingBag, CalendarDays, BookOpen, TicketPercent,
 } from 'lucide-react';
 
 /* ─── Types ──────────────────────────────────────────────────────── */
@@ -52,37 +52,37 @@ interface ResponseComposerProps {
 
 const TEMPLATES = [
   {
-    id: 'freebie',
-    label: '🎁 Free resource',
-    icon: '🎁',
+    id: 'freebie', label: 'Send a freebie', icon: Gift,
+    description: 'Deliver a free resource, checklist or sample to anyone who comments your keyword.',
+    fills: 'Fills: message + “Get Freebie” button (add your link)',
     defaultButtonTitle: 'Get Freebie',
     text: "Hey! Thanks for commenting 🙌\n\nHere's the free resource you asked for 👇\n\nLet me know if you have any questions!",
   },
   {
-    id: 'product',
-    label: '🛍️ Product link',
-    icon: '🛍️',
+    id: 'product', label: 'Sell a product', icon: ShoppingBag,
+    description: 'Send the direct product link to shoppers who ask about an item in your post.',
+    fills: 'Fills: message + “View Product” button (add your link)',
     defaultButtonTitle: 'View Product',
     text: "Hi there! 👋 Thanks for your interest.\n\nHere's the direct link to the product you asked about ⬇️\n\nFeel free to DM me if you need help choosing!",
   },
   {
-    id: 'webinar',
-    label: '📅 Event / webinar',
-    icon: '📅',
+    id: 'webinar', label: 'Fill a webinar', icon: CalendarDays,
+    description: 'Invite commenters to register for your live session, class or event.',
+    fills: 'Fills: message + “Register Now” button (add your link)',
     defaultButtonTitle: 'Register Now',
     text: "Hey! So excited you're interested 🎉\n\nHere's your link to register for the upcoming session 👇\n\nSee you there! 🙌",
   },
   {
-    id: 'guide',
-    label: '📖 Guide / PDF',
-    icon: '📖',
+    id: 'guide', label: 'Deliver a PDF', icon: BookOpen,
+    description: 'Send a guide or PDF. Attach the file below after using this template.',
+    fills: 'Fills: message + “Download Guide” button (attach PDF / add link)',
     defaultButtonTitle: 'Download Guide',
     text: "Hey! Here's the guide you asked for 📄\n\nI've attached it directly to this message — feel free to save it!\n\nLet me know if you found it helpful 💬",
   },
   {
-    id: 'discount',
-    label: '🎟️ Discount / offer',
-    icon: '🎟️',
+    id: 'discount', label: 'Send a coupon', icon: TicketPercent,
+    description: 'Share a discount code and shopping link with interested followers.',
+    fills: 'Fills: message + “Claim Discount” button (add code + link)',
     defaultButtonTitle: 'Claim Discount',
     text: "Hey! You're in luck 🎉\n\nHere's your exclusive discount code and link 👇\n\nDon't wait — this offer is time-limited! ⏳",
   },
@@ -255,6 +255,8 @@ export default function ResponseComposer({ value, onChange, token, openingMessag
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
   const [activeEmojiGroup, setActiveEmojiGroup] = useState(0);
   const [showTemplates, setShowTemplates] = useState(false);
+  const [previewTemplateId, setPreviewTemplateId] = useState<string | null>(null);
+  const [pendingTemplateId, setPendingTemplateId] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -367,31 +369,45 @@ export default function ResponseComposer({ value, onChange, token, openingMessag
 
           {showTemplates && (
             <div className="border-t border-[var(--border-subtle)] p-3">
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                {TEMPLATES.map((tpl) => (
-                  <button
-                    key={tpl.id}
-                    type="button"
-                    onClick={() => {
-                      const nextButtons = value.buttons.length > 0
-                        ? value.buttons
-                        : [{ title: tpl.defaultButtonTitle, url: '' }];
-                      set({
-                        responseMessage: tpl.text,
-                        buttons: nextButtons,
-                        buttonLabel: nextButtons[0]?.title || '',
-                        buttonUrl: nextButtons[0]?.url || '',
-                        ctaLink: nextButtons[0]?.url || value.ctaLink,
-                        primaryDmType: 'TEXT_BUTTON',
-                      });
-                      setShowTemplates(false);
-                    }}
-                    className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2.5 text-left text-[12px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--brand-from)] hover:bg-[var(--brand-subtle)]"
-                  >
-                    <span className="text-[18px]">{tpl.icon}</span>
-                    {tpl.label}
-                  </button>
-                ))}
+              <p className="mb-3 text-[12px] leading-relaxed text-[var(--text-muted)]">Pick an outcome. Preview first — nothing changes until you tap “Use template”. You can edit every word after.</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {TEMPLATES.map((tpl) => {
+                  const Icon = tpl.icon;
+                  const isPreview = previewTemplateId === tpl.id;
+                  const isPending = pendingTemplateId === tpl.id;
+                  const applyTemplate = () => {
+                    const nextButtons = value.buttons.length > 0 ? value.buttons : [{ title: tpl.defaultButtonTitle, url: '' }];
+                    set({ responseMessage: tpl.text, buttons: nextButtons, buttonLabel: nextButtons[0]?.title || '', buttonUrl: nextButtons[0]?.url || '', ctaLink: nextButtons[0]?.url || value.ctaLink, primaryDmType: 'TEXT_BUTTON' });
+                    setPendingTemplateId(null); setPreviewTemplateId(null); setShowTemplates(false);
+                  };
+                  return (
+                    <div key={tpl.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-3">
+                      <div className="flex items-start gap-2.5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-subtle)] text-[var(--brand-from)]"><Icon size={16} aria-hidden="true" /></span>
+                        <div className="min-w-0">
+                          <p className="text-[13px] font-semibold text-[var(--text-primary)]">{tpl.label}</p>
+                          <p className="mt-0.5 text-[12px] leading-snug text-[var(--text-muted)]">{tpl.description}</p>
+                          <p className="mt-1 text-[11px] font-medium text-[var(--text-secondary)]">{tpl.fills}</p>
+                        </div>
+                      </div>
+                      {isPreview && <p className="mt-2 whitespace-pre-wrap rounded-lg bg-[var(--bg-card)] p-2.5 text-[12px] leading-relaxed text-[var(--text-secondary)]">{tpl.text}</p>}
+                      {isPending ? (
+                        <div className="mt-2.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-subtle)] p-2.5">
+                          <p className="text-[12px] font-medium text-[var(--text-primary)]">Replace your current message? Your existing text will be overwritten.</p>
+                          <div className="mt-2 flex gap-2">
+                            <button type="button" onClick={applyTemplate} className="btn-primary" style={{ padding: '6px 14px', fontSize: 12 }}>Replace message</button>
+                            <button type="button" onClick={() => setPendingTemplateId(null)} className="btn-secondary" style={{ padding: '6px 14px', fontSize: 12 }}>Keep mine</button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="mt-2.5 flex gap-2">
+                          <button type="button" onClick={() => setPreviewTemplateId(isPreview ? null : tpl.id)} aria-expanded={isPreview} className="btn-secondary" style={{ padding: '6px 14px', fontSize: 12 }}>{isPreview ? 'Hide preview' : 'Preview'}</button>
+                          <button type="button" onClick={() => value.responseMessage.trim() ? setPendingTemplateId(tpl.id) : applyTemplate()} className="btn-primary" style={{ padding: '6px 14px', fontSize: 12 }}>Use template</button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -404,7 +420,7 @@ export default function ResponseComposer({ value, onChange, token, openingMessag
               Message <span className="text-[var(--danger)]">*</span>
             </label>
             <span className={`text-[11px] font-medium ${charOver ? 'text-[var(--danger)]' : 'text-[var(--text-muted)]'}`}>
-              {charCount}/{charLimit}
+              {charCount} / {charLimit} characters{charOver ? ' — too long' : ''}
             </span>
           </div>
 

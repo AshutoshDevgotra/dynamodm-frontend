@@ -410,7 +410,7 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
                   <span style={{ display: 'block', width: 22, height: 22, borderRadius: '50%', background: '#fff', transform: `translateX(${form.requireFollow ? 18 : 0}px)`, transition: 'transform 0.2s', boxShadow: '0 1px 3px rgba(0,0,0,.2)' }} />
                 </button>
               </div>
-              {form.requireFollow && <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 10, background: 'var(--bg-subtle)', color: 'var(--text-secondary)', fontSize: 12 }}>Non-followers receive: <strong>“Follow us.”</strong> with a <strong>Follow</strong> button linking to your Instagram profile.</div>}
+              {form.requireFollow && <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 10, background: 'var(--bg-subtle)', color: 'var(--text-secondary)', fontSize: 12, lineHeight: 1.6 }}>Non-followers receive: <strong>“Follow us.”</strong> with <strong>Follow</strong> and <strong>Already followed</strong> buttons.<br />We check follow status before sending your link — tapping “Already followed” alone won’t unlock it. If they still aren’t following, they’ll be asked to follow first.</div>}
             </div>
 
             <div style={{ marginBottom: 24 }}>

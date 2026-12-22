@@ -11,21 +11,30 @@ import {
 } from 'lucide-react';
 import { HouseOfOrangeBadge } from '../../components/ui/HouseOfOrangeBadge';
 
-const navItems = [
-  { href: '/creator', label: 'Home', icon: LayoutDashboard },
-  { href: '/creator/instagram', label: 'Instagram profile', icon: Camera },
-  { href: '/creator/collabs', label: 'Brand collabs', icon: Handshake },
-  { href: '/creator/storefront', label: 'Creator shop', icon: ShoppingBag },
-  { href: '/creator/automations', label: 'Automations', icon: Zap },
-  { href: '/creator/academy', label: 'Orange Academy', icon: GraduationCap },
-  { href: '/creator/leads', label: 'Leads', icon: Users },
-  { href: '/creator/analytics', label: 'Analytics', icon: BarChart3 },
-  { href: '/creator/payments', label: 'Payments', icon: CreditCard },
-  { href: '/creator/subscription', label: 'Subscription', icon: Zap },
-  { href: '/creator/profile', label: 'Profile', icon: User },
-  { href: '/creator/settings', label: 'Settings', icon: Settings },
-  { href: '/creator/support', label: 'Support', icon: HelpCircle },
+const navGroups = [
+  { label: null, items: [
+    { href: '/creator', label: 'Home', icon: LayoutDashboard },
+  ]},
+  { label: 'Grow', items: [
+    { href: '/creator/automations', label: 'Automations', icon: Zap },
+    { href: '/creator/leads', label: 'Leads', icon: Users },
+    { href: '/creator/analytics', label: 'Analytics', icon: BarChart3 },
+    { href: '/creator/academy', label: 'Orange Academy', icon: GraduationCap },
+  ]},
+  { label: 'Sell', items: [
+    { href: '/creator/storefront', label: 'Creator shop', icon: ShoppingBag },
+    { href: '/creator/collabs', label: 'Brand collabs', icon: Handshake },
+    { href: '/creator/payments', label: 'Payments', icon: CreditCard },
+  ]},
+  { label: 'Account', items: [
+    { href: '/creator/instagram', label: 'Instagram profile', icon: Camera },
+    { href: '/creator/subscription', label: 'Subscription', icon: Zap },
+    { href: '/creator/profile', label: 'Profile', icon: User },
+    { href: '/creator/settings', label: 'Settings', icon: Settings },
+    { href: '/creator/support', label: 'Support', icon: HelpCircle },
+  ]},
 ];
+const navItems = navGroups.flatMap((group) => group.items);
 
 interface AuthUser {
   name: string;
@@ -178,17 +187,23 @@ export default function CreatorLayout({ children }: { children: React.ReactNode 
           </button>
         </div>
 
-        <nav className="creator-sidebar__nav">
-          {navItems.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setMobileMenuOpen(false)}
-              className={`sidebar-link creator-nav-link ${isActive(href) ? 'active' : ''}`}
-            >
-              <Icon size={18} className="shrink-0" />
-              <span>{label}</span>
-            </Link>
+        <nav className="creator-sidebar__nav" aria-label="Creator">
+          {navGroups.map((group) => (
+            <div key={group.label ?? 'main'}>
+              {group.label && <div className="creator-nav-group-label" aria-hidden="true">{group.label}</div>}
+              {group.items.map(({ href, label, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={isActive(href) ? 'page' : undefined}
+                  className={`sidebar-link creator-nav-link ${isActive(href) ? 'active' : ''}`}
+                >
+                  <Icon size={18} className="shrink-0" />
+                  <span>{label}</span>
+                </Link>
+              ))}
+            </div>
           ))}
         </nav>
 
