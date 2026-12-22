@@ -168,19 +168,17 @@ export default function KnowledgeBasePanel({ token }: { token: string }) {
                 <h2 className="text-lg font-bold text-[#141210]">AI Auto-Reply Agent</h2>
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                    llm?.activeProvider === 'gemini'
+                    llm?.activeProvider === 'groq' || llm?.activeProvider === 'gemini'
                       ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      : llm?.activeProvider === 'groq'
-                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
                       : 'bg-zinc-100 text-zinc-600'
                   }`}
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                  {llm?.activeProvider === 'gemini'
+                  {llm?.activeProvider === 'groq'
+                    ? llm.model ? `Groq Ready (${llm.model})` : 'Groq Ready'
+                    : llm?.activeProvider === 'gemini'
                     ? 'Gemini 2.5 Flash Ready'
-                    : llm?.activeProvider === 'groq'
-                    ? 'Groq Fallback Ready'
-                    : 'Add GEMINI_API_KEY'}
+                    : 'Add GROQ_API_KEY'}
                 </span>
               </div>
               <p className="mt-1 text-xs text-[#6B6864]">
