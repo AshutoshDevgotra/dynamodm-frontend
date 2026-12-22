@@ -56,8 +56,8 @@
 
   /* Text */
   --text-primary:   #141210;
-  --text-secondary: #6B6864;
-  --text-muted:     #6B6864;
+  --text-secondary: #57534E;
+  --text-muted:     #57534E;
   --text-disabled:  #C8BDB5;
 
   /* Borders */
@@ -116,7 +116,7 @@
 
   --text-primary:   #fafafa;
   --text-secondary: #a1a1aa;
-  --text-muted:     #71717a;
+  --text-muted:     #A1A1AA;
   --text-disabled:  #3f3f46;
 
   --border-subtle:  rgba(255, 255, 255, 0.06);
@@ -149,6 +149,8 @@ html {
 }
 
 body {
+  /* Clearance so the floating WhatsApp button never covers footer/CTA content */
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   background-color: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -350,14 +352,16 @@ h4 { font-size: clamp(1.1rem, 1.8vw, 1.35rem);  line-height: 1.2;  letter-spacin
 .btn-primary:focus-visible { outline: 2px solid #FF5A1F; outline-offset: 3px; }
 .btn-primary:disabled { opacity: 0.60; cursor: not-allowed; transform: none; }
 
+/* Secondary = quiet ghost. Only .btn-primary (e.g. Launch) is solid orange,
+   so Back/Cancel never compete with the main action. */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #FF5A1F;
-  color: #FFFFFF;
-  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-full);
   padding: 12px 22px;
   font-size: 14px;
@@ -370,7 +374,7 @@ h4 { font-size: clamp(1.1rem, 1.8vw, 1.35rem);  line-height: 1.2;  letter-spacin
   white-space: nowrap;
 }
 
-.btn-secondary:hover { background: #141210; color: #FFFFFF; border-color: #141210; transform: translateY(-1px); }
+.btn-secondary:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-strong); }
 .btn-secondary:focus-visible { outline: 2px solid #FF5A1F; outline-offset: 3px; }
 
 .btn-outline {
@@ -502,6 +506,8 @@ h4 { font-size: clamp(1.1rem, 1.8vw, 1.35rem);  line-height: 1.2;  letter-spacin
   white-space: nowrap;
 }
 
+.creator-nav-group-label { padding: 14px 12px 4px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.creator-sidebar--collapsed .creator-nav-group-label { display: none; }
 .sidebar-link:hover { background: var(--bg-subtle); color: var(--text-primary); }
 
 .sidebar-link.active {

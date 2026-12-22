@@ -184,16 +184,34 @@ export default function CreatorDashboard() {
         theme="teal"
       />
 
-      {/* Stats Grid */}
+      {/* One clear next step, in priority order */}
+      <div className="creator-card creator-card--padded" style={{ marginBottom: 20, display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between' }}>
+        <div>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--brand-from)' }}>Your next step</div>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: 'var(--text-secondary)', maxWidth: 560 }}>
+            {!igConnected
+              ? 'Connect Instagram first — automations can’t listen for comments or send DMs until you do.'
+              : (stats?.automationsActive || 0) === 0
+                ? 'Create your first automation: pick a keyword, write one DM, and every matching comment gets it automatically.'
+                : 'Your automations are live. Check Leads for new contacts, or add another keyword to grow faster.'}
+          </p>
+        </div>
+        <Link href={!igConnected ? '/creator/instagram' : (stats?.automationsActive || 0) === 0 ? '/creator/automations/new' : '/creator/leads'} className="btn-primary" style={{ textDecoration: 'none' }}>
+          {!igConnected ? 'Connect Instagram' : (stats?.automationsActive || 0) === 0 ? 'Create automation' : 'View leads'} <ArrowRight size={15} />
+        </Link>
+      </div>
+
+      {/* Stats Grid — all figures below cover the last 30 days */}
+      <p style={{ margin: '0 0 10px', fontSize: 12, fontWeight: 600, color: 'var(--text-muted)' }}>Last 30 days</p>
       <div className="creator-stat-grid">
         <StatCard title="DMs Sent" value={stats?.dmsSent?.toLocaleString() || '0'} sub="Last 30 days" icon={MessageSquare} color="#FF5A1F" delay={0} />
         <StatCard title="Total Leads" value={stats?.leadsTotal?.toLocaleString() || '0'} sub={`+${stats?.leadsNew || 0} this month`} icon={Users} color="#FFAD91" delay={0.1} />
-        <StatCard title="Comments" value={stats?.commentsReceived?.toLocaleString() || '0'} sub="Received & processed" icon={Activity} color="#10b981" delay={0.2} />
+        <StatCard title="Comments" value={stats?.commentsReceived?.toLocaleString() || '0'} sub="Last 30 days · received & processed" icon={Activity} color="#10b981" delay={0.2} />
         <StatCard title="Success Rate" value={`${stats?.successRate || 0}%`} sub={`${stats?.automationsActive || 0} active rules`} icon={CheckCircle} color="#E58B6F" delay={0.3} />
       </div>
 
       <motion.section className="creator-insights-band" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }}>
-        <div className="creator-insights-heading"><div><span className="creator-eyebrow"><Activity size={13} /> Performance snapshot</span><h2>Momentum this month</h2><p>Keep an eye on the signals that turn attention into action.</p></div><Link href="/creator/analytics" className="creator-insights-link">Open analytics <ArrowRight size={14} /></Link></div>
+        <div className="creator-insights-heading"><div><span className="creator-eyebrow"><Activity size={13} /> Performance snapshot</span><h2>Momentum — last 30 days</h2><p>Keep an eye on the signals that turn attention into action.</p></div><Link href="/creator/analytics" className="creator-insights-link">Open analytics <ArrowRight size={14} /></Link></div>
         <div className="creator-insights-grid">
           <div className="creator-insights-chart"><div className="creator-chart-label"><span>Conversations started</span><strong>+24.8%</strong></div><svg viewBox="0 0 620 150" role="img" aria-label="Conversation growth trend"><defs><linearGradient id="dashboardChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#FF5A1F" stopOpacity=".28" /><stop offset="1" stopColor="#FF5A1F" stopOpacity="0" /></linearGradient></defs><path d="M0 126 C52 120 64 102 112 108 S170 78 216 92 S270 60 314 72 S370 81 410 52 S468 44 508 54 S558 26 620 17 V150 H0Z" fill="url(#dashboardChartFill)" /><path d="M0 126 C52 120 64 102 112 108 S170 78 216 92 S270 60 314 72 S370 81 410 52 S468 44 508 54 S558 26 620 17" fill="none" stroke="#FF5A1F" strokeWidth="3" strokeLinecap="round" /></svg><div className="creator-chart-days"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div></div>
           <div className="creator-insights-breakdown"><div className="creator-chart-label"><span>Where growth came from</span><BarChart3 size={16} /></div>{[['Keyword automations', '48%', '#FF5A1F'], ['Creator shop clicks', '31%', '#FFAD91'], ['Brand collabs', '21%', '#8E6B5E']].map(([label, value, color]) => <div className="creator-breakdown-row" key={label}><div><span>{label}</span><b>{value}</b></div><div className="creator-breakdown-track"><i style={{ width: value, background: color }} /></div></div>)}</div>
