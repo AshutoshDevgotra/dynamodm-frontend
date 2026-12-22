@@ -3,9 +3,10 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Plus, Zap, ToggleLeft, ToggleRight, Edit, Trash2, MessageCircle, Target, Clock, Link2, Users, Sparkles } from 'lucide-react';
+import { Plus, Zap, ToggleLeft, ToggleRight, Edit, Trash2, MessageCircle, Target, Clock, Link2, Users, Sparkles, Bot } from 'lucide-react';
 import { toast } from '../../components/ui/Toaster';
 import FeatureBanner from '../../components/creator/FeatureBanner';
+import KnowledgeBasePanel from './components/KnowledgeBasePanel';
 
 interface Automation {
   _id: string;
@@ -39,6 +40,7 @@ export default function AutomationsPage() {
   const [loading, setLoading] = useState(true);
   const [accounts, setAccounts] = useState<InstagramAccount[]>([]);
   const [selectedAccountId, setSelectedAccountId] = useState<string>('all');
+  const [activeTab, setActiveTab] = useState<'rules' | 'knowledge_base'>('rules');
 
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : '';
   const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
@@ -127,6 +129,35 @@ export default function AutomationsPage() {
         </Link>
       </div>
 
+      <div className="mb-6 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab('rules')}
+          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+            activeTab === 'rules'
+              ? 'bg-[#FF5A1F] text-white shadow-sm'
+              : 'border border-[rgba(20,18,16,0.12)] bg-white text-[#6B6864] hover:text-[#141210]'
+          }`}
+        >
+          <Zap size={15} /> Keyword Rules
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('knowledge_base')}
+          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition ${
+            activeTab === 'knowledge_base'
+              ? 'bg-[#FF5A1F] text-white shadow-sm'
+              : 'border border-[rgba(20,18,16,0.12)] bg-white text-[#6B6864] hover:text-[#141210]'
+          }`}
+        >
+          <Bot size={15} /> AI Knowledge Base
+        </button>
+      </div>
+
+      {activeTab === 'knowledge_base' ? (
+        <KnowledgeBasePanel token={token || ''} />
+      ) : (
+      <>
       <FeatureBanner
         eyebrow="Follow-first automation"
         title="Turn DMs into"
@@ -284,6 +315,8 @@ export default function AutomationsPage() {
             </motion.div>
           ))}
         </div>
+      )}
+      </>
       )}
     </div>
   );
