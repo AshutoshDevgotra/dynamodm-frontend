@@ -99,7 +99,10 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
             triggerType,
             targetPosts,
             sendPublicReply: rule.sendPublicReply || false,
-            publicReplyMessage: rule.publicReplyMessage || '',
+            publicReplyMessage:
+              Array.isArray(rule.publicReplyMessages) && rule.publicReplyMessages.length > 0
+                ? Array.from(new Set(rule.publicReplyMessages.map((m: string) => String(m).trim()).filter(Boolean))).join('\n')
+                : rule.publicReplyMessage || '',
             requireFollow: rule.requireFollow ?? false,
             followRequiredMessage: 'Follow us.',
             delaySeconds: Math.min(60, Math.max(0, Number(rule.delaySeconds) || 0)),
