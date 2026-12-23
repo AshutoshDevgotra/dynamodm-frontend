@@ -32,6 +32,7 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
   const [form, setForm] = useState<{
     name: string;
     keyword: string;
+    anyComment: boolean;
     triggerType: string;
     targetPosts: string[];
     sendPublicReply: boolean;
@@ -44,6 +45,7 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
   }>({
     name: '',
     keyword: '',
+    anyComment: false,
     triggerType: 'comment',
     targetPosts: [],
     sendPublicReply: false,
@@ -93,6 +95,7 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
           setForm({
             name: rule.name || '',
             keyword: keywords,
+            anyComment: Boolean(rule.anyComment ?? rule.trigger?.anyComment),
             triggerType,
             targetPosts,
             sendPublicReply: rule.sendPublicReply || false,
@@ -151,7 +154,7 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
       toast('Add the email request message or turn off email collection', 'error');
       return;
     }
-    if (!form.keyword || !composer.responseMessage) {
+    if ((!form.anyComment && !form.keyword) || !composer.responseMessage) {
       toast('Please fill all required fields', 'error');
       return;
     }
@@ -305,7 +308,17 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
               </div>
             )}
 
-            <div style={{ marginBottom: 24 }}>
+                        {form.triggerType === 'comment' && (
+              <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginBottom: 20, padding: 14, border: '1px solid var(--border-subtle)', borderRadius: 12, cursor: 'pointer' }}>
+                <input type="checkbox" checked={form.anyComment} onChange={(e) => setForm({ ...form, anyComment: e.target.checked })} style={{ marginTop: 3 }} />
+                <span>
+                  <span style={{ display: 'block', fontSize: 14, fontWeight: 650 }}>Any comment</span>
+                  <span style={{ display: 'block', fontSize: 13, color: 'var(--text-muted)', marginTop: 3 }}>When ON, anyone who comments anything on the selected post gets this DM — no trigger word needed. When OFF, only comments with your trigger word fire it.</span>
+                </span>
+              </label>
+            )}
+
+<div style={{ marginBottom: 24 }}>
               <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Trigger Keyword *</label>
               <KeywordChips keywords={form.keyword.split(',').map((item) => item.trim()).filter(Boolean)} onChange={(keywords) => setForm({ ...form, keyword: keywords.join(', ') })} />
             </div>
@@ -457,7 +470,7 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
 
           {step < 3 ? (
             <button onClick={() => {
-              if (step === 1 && !form.keyword.trim()) { toast('Add at least one trigger word with the + button', 'error'); return; }
+              if (step === 1 && !form.anyComment && !form.keyword.trim()) { toast('Add at least one trigger word with the + button', 'error'); return; }
               if (step === 1 && form.triggerType === 'comment' && form.targetPosts.length === 0) { toast('Select a target post or reel before continuing', 'error'); return; }
               if (step === 2 && !composer.responseMessage) { toast('Response message is required', 'error'); return; }
               setStep(step + 1);
