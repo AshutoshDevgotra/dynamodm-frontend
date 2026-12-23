@@ -608,8 +608,8 @@ export default function ResponseComposer({ value, onChange, token, openingMessag
                   />
                   <input
                     className="input-field text-[13px]"
-                    placeholder="https://your-link.com"
-                    type="url"
+                    placeholder="https://your-link.com (optional)"
+                    type="text"
                     value={btn.url}
                     onChange={(e) => updateButton(i, 'url', e.target.value)}
                   />
@@ -618,7 +618,7 @@ export default function ResponseComposer({ value, onChange, token, openingMessag
                   <p className="px-3 pb-2 text-[11px] text-[var(--warning)]">Button labels work best under 20 characters.</p>
                 )}
                 {btn.title.trim() && !btn.url.trim() && (
-                  <p className="px-3 pb-2 text-[11px] font-medium text-[var(--brand-from)]">⚠️ Add a destination URL (e.g. https://your-link.com) so this button will be delivered with your automation.</p>
+                  <p className="px-3 pb-2 text-[11px] text-[var(--text-muted)]">No URL entered — this will be sent as a tap-only text button.</p>
                 )}
                 {!btn.title.trim() && btn.url.trim() && (
                   <p className="px-3 pb-2 text-[11px] font-medium text-[var(--brand-from)]">⚠️ Add a button label (e.g. &quot;View Guide&quot;) to accompany this link.</p>

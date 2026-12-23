@@ -162,10 +162,10 @@ export default function EditAutomationPage({ params }: { params: Promise<{ id: s
       return;
     }
     const hasIncompleteButton = composer.buttons.some(
-      (b) => (b.title.trim() && !b.url.trim()) || (!b.title.trim() && b.url.trim())
+      (b) => !b.title.trim() && b.url.trim()
     );
     if (hasIncompleteButton) {
-      toast('Please provide both a label and a destination URL for your button', 'error');
+      toast('Please provide a label for your button link', 'error');
       return;
     }
     if (form.triggerType === 'comment' && form.targetPosts.length === 0) {
