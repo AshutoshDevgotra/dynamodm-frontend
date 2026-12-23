@@ -296,8 +296,14 @@ export default function NewAutomationPage() {
             )}
 
 <div style={{ marginBottom: 24 }}>
-              <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Trigger Keyword {form.triggerType === 'comment' ? '(optional)' : '*'}</label>
-              <KeywordChips keywords={form.keyword.split(',').map((item) => item.trim()).filter(Boolean)} onChange={(keywords) => setForm({ ...form, keyword: keywords.join(', ') })} />
+              <label style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>
+                Trigger Keyword {form.triggerType === 'comment' && form.anyComment ? '(disabled — Any comment is ON)' : form.triggerType === 'comment' ? '(optional)' : '*'}
+              </label>
+              <KeywordChips
+                disabled={form.triggerType === 'comment' && form.anyComment}
+                keywords={form.keyword.split(',').map((item) => item.trim()).filter(Boolean)}
+                onChange={(keywords) => setForm({ ...form, keyword: keywords.join(', ') })}
+              />
             </div>
           </motion.div>
         )}
